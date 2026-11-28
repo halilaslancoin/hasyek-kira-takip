@@ -56,8 +56,6 @@ const isoTarih = (d) =>
   ).padStart(2, "0")}`;
 
 /* -------------------------------------------------------------------------
-
-const todayStr = () => new Date().toISOString().slice(0, 10);
    KİRA SÖZLEŞMESİ OKUMA (metin katmanı + Tesseract OCR yedeği)
    -------------------------------------------------------------------------
    İki aşamalı çalışır:
@@ -795,6 +793,7 @@ function Modal({ title, onClose, children, wide }) {
 }
 
 export default function App() {
+  const todayStr = () => new Date().toISOString().slice(0, 10);
   const [loaded, setLoaded] = useState(false);
   const [properties, setProperties] = useState([]);
   const [pdfQueue, setPdfQueue] = useState([]);
