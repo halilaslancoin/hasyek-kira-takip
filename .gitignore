@@ -6,3 +6,7 @@ release
 
 # Tesseract dil verisi (teşhis aracı indirir)
 *.traineddata
+
+.env
+*.exe
+supabase/.temp/

@@ -7,10 +7,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+<<<<<<< HEAD
     "test": "node src/contractParser.test.mjs && node src/statementParser.test.mjs && node src/leaseSchedule.test.mjs",
     "start": "serve -s dist -l tcp://0.0.0.0:${PORT:-8080}",
     "pack": "electron-builder --mac",
     "electron": "electron ."
+=======
+    "start": "electron .",
+    "electron:build": "electron-builder",
+    "electron:build:win": "electron-builder --win portable --x64"
+>>>>>>> 6c7e83f (uptodatenow)
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.115.0",
@@ -41,6 +47,13 @@
     "mac": {
       "target": "dmg",
       "icon": "icon.icns"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
     }
   }
 }

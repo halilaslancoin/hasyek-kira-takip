@@ -7,7 +7,7 @@
 create table if not exists public.bildirim_kayitlari (
   id bigserial primary key,
   owner_id uuid not null references auth.users(id) on delete cascade,
-  tur text not null,                 -- 'vade' | 'gecikme'
+  tur text not null,                 -- 'vade' | 'gecikme' | 'sozlesme'
   kanal text not null,               -- 'eposta' | 'whatsapp'
   alici_tur text not null default 'kiraci',  -- 'kiraci' | 'malik'
   alici text not null default '',    -- e-posta adresi veya telefon
@@ -31,7 +31,17 @@ alter table public.bildirim_kayitlari enable row level security;
 
 -- Kiracı bazlı bildirim ayarları tenant_access üzerinde tutulur.
 alter table public.tenant_access
-  add column if not exists bildirim_ayarlari jsonb not null default '{}'::jsonb;
+  add column if not exists bildirim_ayarlari jsonb not null default '{
+    "hatirlatmaGun": null,
+    "gonderimSaati": "09:00",
+    "eposta": null,
+    "whatsapp": null,
+    "kiracilaraGonder": null,
+    "malikeGonder": null,
+    "gecikmeKiraciyaGonder": false,
+    "sozlesmeYenilemeHatirlatma": null,
+    "sozlesmeGonder": false
+  }'::jsonb;
 
 -- Tablo daha önce kurulduysa "kime gitti" kolonu idempotent eklenir.
 -- Eski satırlarda bu bilgi yok: 'vade' kiracıya, 'gecikme' malike gitti.
@@ -45,12 +55,6 @@ alter table public.bildirim_kayitlari alter column alici_tur set not null;
 revoke all on public.bildirim_kayitlari from anon;
 -- Kayıtları yalnızca sunucu tarafı (service role) yazar; kullanıcı kendininkini okur.
 grant select on public.bildirim_kayitlari to authenticated;
-
-drop policy if exists "kendi bildirimleri" on public.bildirim_kayitlari;
-create policy "kendi bildirimleri" on public.bildirim_kayitlari
-  for select
-  to authenticated
-  using (auth.uid() = owner_id);
 
 -- Kiracı yalnızca KENDİSİNE gönderilen bildirim kayıtlarını görür
 -- (malike giden gecikme bildirimleri dahil edilmez; alici_tur bunu ayırır).
@@ -67,8 +71,7 @@ create policy "kiraci kendi bildirimini gorur" on public.bildirim_kayitlari
 -- Dashboard -> Database -> Extensions bölümünden pg_cron ve pg_net'i etkinleştirin.
 --
 -- Neden saatlik: gönderim saati kiracı bazında ayarlanabiliyor. Zamanlayıcı her
--- saat başı çalışır, fonksiyon da yalnızca saati gelmiş kiracılara gönderir ve
--- aynı gün içinde aynı bildirimi ikinci kez göndermez (bildirim_kayitlari).
+-- saat başı çalışır, fonksiyon da yalnızca saati gelmiş kiracılar için bildirim gönderir.
 -- Kurulumdan sonraki ilk saat içinde o günün bildirimleri gönderilir.
 --
 -- Aşağıdaki bloğu kendi değerlerinizle düzenleyip çalıştırın:
@@ -108,3 +111,8 @@ create policy "kiraci kendi bildirimini gorur" on public.bildirim_kayitlari
 --
 -- Not: RESEND_API_KEY ve WhatsApp anahtarları burada değil, yalnızca sunucuda
 -- tutulur; uygulama paketine hiçbir zaman girmez.
+
+-- Yeni kolonlar için migration notları:
+-- - sozlesmeYenilemeHatirlatma: Sözleşme bitiş/yenileme tarihinden önce kaç gün hatırlatılacak (örn: 30 gün)
+-- - sozlesmeGonder: Kiracıya sözleşme yenileme hatırlatması gönderilsin (boolean)
+-- - gecikmeKiraciyaGonder: Geciken ödemeler için de kiracıya bildirim gönderilsin (boolean, varsayılan: false)

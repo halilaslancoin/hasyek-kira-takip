@@ -255,7 +255,32 @@ const bekleyenCikar = (key) => {
   const liste = bekleyenOku();
   if (liste.includes(key)) bekleyenYaz(liste.filter((k) => k !== key));
 };
-
+// Kota dolunca yer açar: başka oturumlara ait kopyaları ve bu oturumda bulutla
+// eşitlenmiş (bekleyen olmayan) kopyaları siler. Bekleyen kayıtlara ve henüz
+// göç edilmemiş eski (öneksiz) anahtarlara dokunmaz.
+function yerelAlanAc(korunan) {
+  const bekleyen = new Set(bekleyenOku());
+  const oneki = `${sessionUserId ? "u:" + sessionUserId : "anon"}:`;
+  const silinecek = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k || k === korunan || k === PENDING_SYNC_KEY) continue;
+    const baskaOturum = /^(u:|anon:)/.test(k) && !k.startsWith(oneki);
+    const bulutlaEsit =
+      !!sessionUserId &&
+      k.startsWith(oneki) &&
+      !bekleyen.has(k.slice(oneki.length));
+    if (baskaOturum || bulutlaEsit) silinecek.push(k);
+  }
+  silinecek.forEach((k) => {
+    try {
+      localStorage.removeItem(k);
+    } catch (e) {
+      /* yoksay */
+    }
+  });
+  return silinecek.length;
+}
 // Yerel anahtarı yazmayı dener ve asla hata fırlatmaz.
 // Kota doluysa eski (öneksiz) kopyaları temizleyip bir kez daha dener.
 function yerelYaz(anahtar, value) {
@@ -272,9 +297,7 @@ function yerelYaz(anahtar, value) {
     return { tamam: true };
   } catch (e) {
     try {
-      for (const k of Object.values(STORAGE_KEYS)) {
-        localStorage.removeItem(k);
-      }
+      yerelAlanAc(anahtar);
       localStorage.setItem(anahtar, value);
       return { tamam: true, temizlendi: true };
     } catch (e2) {
@@ -454,7 +477,7 @@ const daysUntil = (d) => {
   today.setHours(0, 0, 0, 0);
   return Math.round((dt - today) / 86400000);
 };
-const todayStr = () => new Date().toISOString().slice(0, 10);
+
 const initials = (name) =>
   (name || "")
     .split(" ")
@@ -784,6 +807,11 @@ export default function App() {
   // doldurulmadan da bu sözleşme üzerinde çalışabilsin.
   const [sonSozlesmeId, setSonSozlesmeId] = useState(null);
   const [people, setPeople] = useState([]);
+    // Birden fazla kayıt art arda yazılırken en güncel liste burada tutulur.
+  const peopleRef = useRef([]);
+  useEffect(() => {
+    peopleRef.current = people;
+  }, [people]);
   const [contracts, setContracts] = useState([]);
   const [payments, setPayments] = useState([]);
   const [expenses, setExpenses] = useState([]);
@@ -1240,8 +1268,6 @@ export default function App() {
   }, []);
 
   const loadAccountRole = async (user) => {
-    const meta = user?.user_metadata?.role;
-    if (meta === "owner" || meta === "tenant") return meta;
     try {
       const { data } = await supabase
         .from("profiles")
@@ -1250,8 +1276,10 @@ export default function App() {
         .maybeSingle();
       if (data?.role === "owner" || data?.role === "tenant") return data.role;
     } catch (e) {
-      /* profil tablosu kurulmadıysa varsayılana düşülür */
+      /* profil tablosu kurulmadıysa metaveriye düşülür */
     }
+    const meta = user?.user_metadata?.role;
+    if (meta === "owner" || meta === "tenant") return meta;
     return "owner";
   };
 
@@ -1636,10 +1664,12 @@ export default function App() {
       } catch (e) {
         /* yoksay */
       }
-      try {
-        localStorage.removeItem(localKeyFor(k));
-      } catch (e) {
-        /* yoksay */
+      if (!bekleyenOku().includes(k)) {
+        try {
+          localStorage.removeItem(localKeyFor(k));
+        } catch (e) {
+          /* yoksay */
+        }
       }
     }
     depolamaKayipUyarildi = false;
@@ -1701,6 +1731,7 @@ export default function App() {
     }
     setSelectedPropertyId(null);
   };
+<<<<<<< HEAD
 
   // Taksiti ödendi işaretler: ödenen tutar, ödeme tarihi ve bağlı senet güncellenir.
   // Kalan borç ayrı tutulmaz; taksitlerden hesaplandığı için kendiliğinden düşer.
@@ -1727,6 +1758,13 @@ export default function App() {
   };
   const savePerson = (p) =>
     persist(STORAGE_KEYS.people, upsert(people, p), setPeople);
+=======
+  const savePerson = (p) => {
+    const sonraki = upsert(peopleRef.current, p);
+    peopleRef.current = sonraki;
+    persist(STORAGE_KEYS.people, sonraki, setPeople);
+  };
+>>>>>>> 6c7e83f (uptodatenow)
 
   // Kiracının kendi hesabından göreceği veri paketi: aktif sözleşme + o
   // sözleşmeye bağlı ödemeler. Hem elle hem otomatik yayında aynı kaynak.
@@ -1827,8 +1865,9 @@ export default function App() {
 
       reportCloud("ok");
       // İmzayı sakla: sonraki değişiklikte tazelenmesi gerektiğini anlarız.
+      const guncel = peopleRef.current.find((x) => x.id === tenant.id) || tenant;
       savePerson({
-        ...tenant,
+        ...guncel,
         email: temizEposta,
         tenantShare: {
           email: temizEposta,
@@ -1869,7 +1908,9 @@ export default function App() {
         .eq("tenant_email", eposta);
       if (error) throw error;
       reportCloud("ok");
-      const kalan = { ...tenant };
+      const kalan = {
+        ...(peopleRef.current.find((x) => x.id === tenant.id) || tenant)
+      };
       delete kalan.tenantShare;
       savePerson(kalan);
       alert(`${tenant.name} için kiracı girişi kapatıldı.`);
@@ -2051,6 +2092,78 @@ export default function App() {
     persist(STORAGE_KEYS.bankStatements, st, setBankStatements);
   const saveOpacity = (val) =>
     persist(STORAGE_KEYS.opacity, val, setUiOpacity);
+    const sistemiSifirla = async () => {
+    if (
+      !confirm(
+        "Tüm kayıtları silmek istediğinizden emin misiniz? Bu işlem geri alınamaz!"
+      )
+    ) {
+      return;
+    }
+    try {
+      const bos = JSON.stringify([]);
+      const listeAnahtarlari = [
+        STORAGE_KEYS.properties,
+        STORAGE_KEYS.people,
+        STORAGE_KEYS.contracts,
+        STORAGE_KEYS.payments,
+        STORAGE_KEYS.promissoryNotes,
+        STORAGE_KEYS.expenses,
+        STORAGE_KEYS.maintenance,
+        STORAGE_KEYS.documents,
+        STORAGE_KEYS.bankStatements,
+        STORAGE_KEYS.bankIntegrations
+      ];
+      for (const k of listeAnahtarlari) {
+        await window.storage.set(k, bos);
+      }
+      await window.storage.set(
+        STORAGE_KEYS.notifications,
+        JSON.stringify(DEFAULT_BILDIRIM_AYARLARI)
+      );
+
+      // Kiracılara yayınlanmış kayıtlar da silinmeli; yoksa kiracı paneli
+      // eski sözleşme ve ödemeleri göstermeye devam eder.
+      let yayinNotu = "";
+      if (session?.user?.id) {
+        const { error } = await supabase
+          .from("tenant_access")
+          .delete()
+          .eq("owner_id", session.user.id);
+        if (error) {
+          yayinNotu =
+            "\n\nUyarı: Kiracı girişi kayıtları silinemedi (" +
+            hataMetni(error) +
+            "). Kiracılar eski verileri görmeye devam edebilir.";
+        }
+      }
+
+      setProperties([]);
+      setPeople([]);
+      setContracts([]);
+      setPayments([]);
+      setPromissoryNotes([]);
+      setExpenses([]);
+      setMaintenance([]);
+      setDocuments([]);
+      setBankStatements([]);
+      setBankIntegrations([]);
+      setBildirimAyarlari(DEFAULT_BILDIRIM_AYARLARI);
+      setSonSozlesmeId(null);
+      setYuklenenEkstre(null);
+      setEkstreOkunamayanlar([]);
+      setIslemDurumu("");
+      bekleyenYaz([]);
+
+      alert(
+        "Tüm kayıtlar silindi. Uygulama boş bir portföyle devam ediyor." +
+          yayinNotu
+      );
+    } catch (err) {
+      console.error(err);
+      alert("Sıfırlama sırasında bir hata oluştu: " + hataMetni(err));
+    }
+  };
 
   const propertyDisplayName = (p) =>
     p ? `${p.tasinmazNo || ""} ${p.ad ? "· " + p.ad : ""}` : "—";
@@ -2237,7 +2350,16 @@ export default function App() {
   const [topluModal, setTopluModal] = useState(false);
   const [topluDraft, setTopluDraft] = useState(() => ({ ...BOS_TOPLU }));
 
-  // Seçilen kiracının e-posta ve bildirim alanlarını forma yansıt.
+  // Seçili kayıt silinmişse seçimi render dışında temizle.
+  useEffect(() => {
+    if (!loaded) return;
+    if (selectedPropertyId && !properties.some((x) => x.id === selectedPropertyId)) {
+      setSelectedPropertyId(null);
+    }
+    if (selectedTenantId && !people.some((x) => x.id === selectedTenantId)) {
+      setSelectedTenantId(null);
+    }
+  }, [loaded, selectedPropertyId, selectedTenantId, properties, people]);
   useEffect(() => {
     const t = people.find((p) => p.id === selectedTenantId);
     setTenantEmailDraft(t?.email || "");
@@ -3519,6 +3641,20 @@ export default function App() {
     const countKismi = payments.filter(
       (p) => paymentStatus(p) === "Kısmi"
     ).length;
+        const buAydaMi = (d) => {
+      const x = new Date(d);
+      const n = new Date();
+      return (
+        !isNaN(x) &&
+        x.getMonth() === n.getMonth() &&
+        x.getFullYear() === n.getFullYear()
+      );
+    };
+    const buAyOdemeler = payments.filter((p) => buAydaMi(p.dueDate));
+    const buAyOdenen = buAyOdemeler.filter(
+      (p) => paymentStatus(p) === "Ödendi"
+    ).length;
+    const buAyOdenmemis = buAyOdemeler.length - buAyOdenen;
 
     return (
       <>
@@ -3736,7 +3872,7 @@ export default function App() {
                 marginTop: 12
               }}
             >
-              {payments.filter((p) => paymentStatus(p) === "Ödendi").length}
+              {buAyOdenen}
             </div>
           </div>
           <div
@@ -3757,7 +3893,7 @@ export default function App() {
             <div
               style={{ fontSize: "26px", fontWeight: "700", marginTop: 12 }}
             >
-              {payments.filter((p) => paymentStatus(p) !== "Ödendi").length}
+              {buAyOdenmemis}
             </div>
           </div>
         </div>
@@ -4117,10 +4253,7 @@ export default function App() {
 
   function renderPropertyDetail() {
     const p = properties.find((x) => x.id === selectedPropertyId);
-    if (!p) {
-      setSelectedPropertyId(null);
-      return null;
-    }
+    if (!p) return null;
 
     const activeContract = activeContractOf(p.id);
     const tenant = activeContract
@@ -5358,10 +5491,7 @@ export default function App() {
   function renderTenantsList() {
     if (selectedTenantId) {
       const tenant = people.find((t) => t.id === selectedTenantId);
-      if (!tenant) {
-        setSelectedTenantId(null);
-        return null;
-      }
+      if (!tenant) return null;
       const tenantContracts = contracts.filter(
         (c) => c.tenantId === tenant.id
       );
@@ -7966,7 +8096,7 @@ export default function App() {
             </Field>
             <Field label="Malik WhatsApp numarası">
               <input
-                placeholder="0532 000 00 00"
+                placeholder="0533 380 34 39"
                 value={bildirimAyarlari.malikTelefon}
                 onChange={(e) =>
                   setBildirimAyarlari({

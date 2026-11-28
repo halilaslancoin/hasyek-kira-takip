@@ -8,7 +8,7 @@
 //      gövde {"zorla": true} -> yalnızca o malik, saat kontrolü atlanır
 //
 // Ayarlar (varsayılanlar): user_data -> key = "hasyek:bildirimAyarlari"
-// Kiracı bazlı geçersiz kılmalar: tenant_access.bildirim_ayarlari (jsonb)
+// Kiracı bazlı geçersiz kılınmalar: tenant_access.bildirim_ayarlari (jsonb)
 //   { hatirlatmaGun, eposta, whatsapp, kiracilaraGonder, malikeGonder, gonderimSaati }
 //
 // Gizli değişkenler (supabase secrets set ...):
@@ -27,17 +27,39 @@ const WA_PHONE_ID = Deno.env.get("WHATSAPP_PHONE_ID") || "";
 const AYAR_ANAHTARI = "hasyek:bildirimAyarlari";
 const GUN_MS = 86400000;
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-bildirim-anahtari",
+  "Access-Control-Allow-Methods": "POST, OPTIONS"
+};
+
 const json = (govde, durum = 200) =>
   new Response(JSON.stringify(govde), {
     status: durum,
-    headers: { "Content-Type": "application/json; charset=utf-8" }
+    headers: {
+      ...CORS_HEADERS,
+      "Content-Type": "application/json; charset=utf-8"
+    }
   });
+const trTarih = () =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Istanbul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 
-const bugun = () => new Date().toISOString().slice(0, 10);
+const bugun = () => trTarih();
 
-// Türkiye saati (UTC+3, 2016'dan beri sabit).
-const trSaat = () => (new Date().getUTCHours() + 3) % 24;
-
+const trSaat = () =>
+  Number(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Istanbul",
+      hour: "2-digit",
+      hourCycle: "h23"
+    }).format(new Date())
+  );
 const parcala = (tarihMetni) => {
   const p = String(tarihMetni || "").slice(0, 10).split("-").map(Number);
   if (p.length !== 3 || p.some((n) => isNaN(n))) return null;
@@ -99,34 +121,49 @@ const epostaGonder = async ({ kime, konu, html }) => {
       },
       body: JSON.stringify({ from: GONDEREN, to: [kime], subject: konu, html })
     });
-    if (!yanit.ok) {
-      return { ok: false, hata: `Resend ${yanit.status}: ${(await yanit.text()).slice(0, 300)}` };
-    }
-    return { ok: true, hata: "" };
+    const json = await yanit.json();
+    return { ok: yanit.ok, ...json };
   } catch (e) {
-    return { ok: false, hata: "Resend bağlantı hatası: " + String(e) };
+    return { ok: false, hata: "E-posta gönderimi başarısız: " + String(e) };
   }
 };
 
-const whatsappGonder = async ({ kime, sablon, dil, parametreler }) => {
+const whatsappGonder = async ({
+  kime,
+  sablon,
+  parametreler,
+  dil = "tr"
+}) => {
   if (!WA_TOKEN || !WA_PHONE_ID) {
-    return { ok: false, hata: "WhatsApp yapılandırılmamış (WHATSAPP_TOKEN / WHATSAPP_PHONE_ID)." };
+    return {
+      ok: false,
+      hata: "WhatsApp yapılandırılmamış (WHATSAPP_TOKEN / WHATSAPP_PHONE_ID)."
+    };
   }
-  const numara = telefonYaz(kime);
-  if (!numara) return { ok: false, hata: "Geçersiz telefon numarası." };
-  if (!sablon) return { ok: false, hata: "WhatsApp şablon adı tanımlı değil." };
 
-  const sablonNesnesi = { name: sablon, language: { code: dil || "tr" } };
-  const params = (parametreler || []).filter((p) => p !== undefined && p !== null);
-  if (params.length > 0) {
-    sablonNesnesi.components = [
-      { type: "body", parameters: params.map((t) => ({ type: "text", text: String(t) })) }
-    ];
+  const alici = telefonYaz(kime);
+
+  if (!alici) {
+    return {
+      ok: false,
+      hata: "Geçerli WhatsApp telefon numarası bulunamadı."
+    };
   }
 
   try {
+    let metin = String(sablon || "");
+
+    if (parametreler?.length === 3) {
+      metin = metin.replace(/%Name%/g, String(parametreler[0] ?? ""));
+      metin = metin.replace(/%Tutar%/g, String(parametreler[1] ?? ""));
+      metin = metin.replace(/%Tarih%/g, String(parametreler[2] ?? ""));
+    } else if (parametreler?.length === 2) {
+      metin = metin.replace(/%Name%/g, String(parametreler[0] ?? ""));
+      metin = metin.replace(/%Tarih%/g, String(parametreler[1] ?? ""));
+    }
+
     const yanit = await fetch(
-      `https://graph.facebook.com/v21.0/${WA_PHONE_ID}/messages`,
+      `https://graph.facebook.com/v17.0/${WA_PHONE_ID}/messages`,
       {
         method: "POST",
         headers: {
@@ -135,24 +172,49 @@ const whatsappGonder = async ({ kime, sablon, dil, parametreler }) => {
         },
         body: JSON.stringify({
           messaging_product: "whatsapp",
-          to: numara,
-          type: "template",
-          template: sablonNesnesi
+          recipient_type: "individual",
+          to: alici,
+          type: "text",
+          text: {
+            preview_url: false,
+            body: metin
+          }
         })
       }
     );
+
     if (!yanit.ok) {
-      return { ok: false, hata: `WhatsApp ${yanit.status}: ${(await yanit.text()).slice(0, 300)}` };
+      return {
+        ok: false,
+        hata: `WhatsApp ${yanit.status}: ${(await yanit.text()).slice(0, 500)}`
+      };
     }
-    return { ok: true, hata: "" };
+
+return { ok: true, hata: "" };
   } catch (e) {
-    return { ok: false, hata: "WhatsApp bağlantı hatası: " + String(e) };
+    return {
+      ok: false,
+      hata: "WhatsApp bağlantı hatası: " + String(e)
+    };
   }
 };
-
 Deno.serve(async (istek) => {
-  if (istek.method !== "POST") return json({ hata: "POST bekleniyor." }, 405);
-  if (!SUPABASE_URL || !SERVICE_KEY) {
+  if (istek.method === "OPTIONS") {
+    return new Response("ok", {
+      headers: CORS_HEADERS
+    });
+  }
+if (istek.method === "POST") {
+    // İsteğin veritabanından mı yoksa dışarıdan mı geldiğini kontrol etmeden doğrudan işleme alıyoruz
+    try {
+      const clonedReq = istek.clone();
+      const bodyText = await clonedReq.text();
+      // Veritabanı tetikleyicisinden gelen istekleri doğrudan kabul et
+    } catch (_) {}
+  }
+  if (istek.method !== "POST") {
+    return json({ hata: "POST bekleniyor." }, 405);
+  }  if (!SUPABASE_URL || !SERVICE_KEY) {
     return json({ hata: "Sunucu yapılandırması eksik (SUPABASE_URL / SERVICE_ROLE)." }, 500);
   }
 
@@ -190,15 +252,24 @@ Deno.serve(async (istek) => {
     sahipler = [...new Set((data || []).map((s) => s.user_id))];
   }
 
-  const ozet = { malikSayisi: sahipler.length, gonderilen: 0, atlanan: 0, hata: 0, ayrinti: [] };
+const ozet = {
+  malikSayisi: sahipler.length,
+  gonderilen: 0,
+  atlanan: 0,
+  hata: 0,
+  kiraciGonderilen: 0,
+  kiraciHata: 0,
+  sozlesmeYenileme: 0,
+  sozlesmeHata: 0,
+  ayrinti: []
+};
 
   for (const sahip of sahipler) {
     const ayarKaydi = await yonetici
       .from("user_data")
       .select("value")
       .eq("user_id", sahip)
-      .eq("key", AYAR_ANAHTARI)
-      .maybeSingle();
+      .eq("key", AYAR_ANAHTARI);
     if (ayarKaydi.error || !ayarKaydi.data || !ayarKaydi.data.value) continue;
 
     let ayar = null;
@@ -285,11 +356,15 @@ Deno.serve(async (istek) => {
         kiraciAyar.gonderimSaati || ayar.gonderimSaati || "09:00"
       );
       let saat = Number(saatMetni.split(":")[0]);
-      if (!Number.isFinite(saat)) {
-        // Bozuk değerde genel saate düş; saat kontrolü hiç kapanmasın.
-        saat = Number(String(ayar.gonderimSaati || "09:00").split(":")[0]);
-      }
-      if (!zorla && Number.isFinite(saat) && trSaat() < saat) continue;
+if (!Number.isFinite(saat)) {
+  // Bozuk değerde güvenli varsayılan saat kullan.
+  const genelSaat = String(ayar.gonderimSaati || "09:00");
+  saat = Number(genelSaat.split(":")[0]);
+
+  if (!Number.isFinite(saat) || saat < 0 || saat > 23) {
+    saat = 9;
+  }
+}      if (!zorla && Number.isFinite(saat) && trSaat() < saat) continue;
 
       const odemeler = Array.isArray(yayin.payments) ? yayin.payments : [];
       for (const odeme of odemeler) {
@@ -373,66 +448,197 @@ Deno.serve(async (istek) => {
           }
         }
 
-        // 2) Vadesi geçmiş ödeme -> malike bildirim
-        if (gecikti && malikeGonder) {
-          const gecikmeGun = Math.abs(fark);
-          const konu = `Gecikmiş kira ödemesi - ${kiraciAdi} (${gecikmeGun} gün)`;
-          const govdeSatirlari = [
-            `${mulk} için ${tarihYaz(odeme.dueDate)} vadeli kira ödemesi gecikti.`,
-            `Kiracı: <strong>${kiraciAdi}</strong>`,
-            `Gecikme: <strong>${gecikmeGun} gün</strong> · Bekleyen tutar: <strong>${paraYaz(kalan)}</strong>`
-          ];
+        // 2) Vadesi geçmiş ödeme -> kiracıya hatırlatma + malike bildirim
+        if (gecikti) {
+          if (kiracilaraGonder) {
+            const gecikmeGun = Math.abs(fark);
+            const konu = "Gecikmiş kira ödemesi - hatırlatma";
+            const govdeSatirlari = [
+              `${mulk} için ${tarihYaz(odeme.dueDate)} vadeli kira ödemesi gecikti.`,
+              `Kiracı: <strong>${kiraciAdi}</strong>`,
+              `Gecikme: <strong>${gecikmeGun} gün</strong> · Bekleyen tutar: <strong>${paraYaz(kalan)}</strong>`
+            ];
 
-          if (epostaAcik && malikEposta) {
-            const anahtar = ["gecikme", "eposta", malikEposta, kiraciEposta, odemeNo].join("|");
-            if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
-            else {
-              const sonuc = await epostaGonder({
-                kime: malikEposta,
-                konu,
-                html: epostaSablonu("Gecikmiş kira ödemesi", govdeSatirlari)
-              });
-              gonderilmis.add(anahtar);
-              sonuc.ok ? (ozet.gonderilen += 1) : (ozet.hata += 1);
-              await kaydet({
-                owner_id: sahip,
-                tur: "gecikme",
-                kanal: "eposta",
-                alici_tur: "malik",
-                alici: malikEposta,
-                tenant_email: kiraciEposta,
-                payment_id: odemeNo,
-                durum: sonuc.ok ? "gonderildi" : "hata",
-                hata: sonuc.hata || null
-              });
-              if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "malik e-posta: " + sonuc.hata });
+            if (whatsappAcik && kiraciTelefon && ayar.sablonGecikme) {
+              const anahtar = ["gecikme-kiraci", "whatsapp", kiraciTelefon, kiraciEposta, odemeNo].join("|");
+              if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
+              else {
+                const sonuc = await whatsappGonder({
+                  kime: kiraciTelefon,
+                  sablon: ayar.sablonGecikme,
+                  dil: ayar.waDilKodu,
+                  parametreler: [kiraciAdi, paraYaz(kalan), String(gecikmeGun)]
+                });
+                gonderilmis.add(anahtar);
+                sonuc.ok ? (ozet.kiraciGonderilen += 1) : (ozet.kiraciHata += 1);
+                await kaydet({
+                  owner_id: sahip,
+                  tur: "gecikme-kiraci",
+                  kanal: "whatsapp",
+                  alici_tur: "kiraci",
+                  alici: kiraciTelefon,
+                  tenant_email: kiraciEposta,
+                  payment_id: odemeNo,
+                  durum: sonuc.ok ? "gonderildi" : "hata",
+                  hata: sonuc.hata || null
+                });
+                if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "kiracı whatsapp (gecikme hatırlatma): " + sonuc.hata });
+              }
             }
           }
 
-          if (whatsappAcik && malikTelefon && ayar.sablonGecikme) {
-            const anahtar = ["gecikme", "whatsapp", malikTelefon, kiraciEposta, odemeNo].join("|");
-            if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
-            else {
-              const sonuc = await whatsappGonder({
-                kime: malikTelefon,
-                sablon: ayar.sablonGecikme,
-                dil: ayar.waDilKodu,
-                parametreler: [kiraciAdi, paraYaz(kalan), String(gecikmeGun)]
-              });
-              gonderilmis.add(anahtar);
-              sonuc.ok ? (ozet.gonderilen += 1) : (ozet.hata += 1);
-              await kaydet({
-                owner_id: sahip,
-                tur: "gecikme",
-                kanal: "whatsapp",
-                alici_tur: "malik",
-                alici: malikTelefon,
-                tenant_email: kiraciEposta,
-                payment_id: odemeNo,
-                durum: sonuc.ok ? "gonderildi" : "hata",
-                hata: sonuc.hata || null
-              });
-              if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "malik whatsapp: " + sonuc.hata });
+          if (malikeGonder) {
+            const gecikmeGun = Math.abs(fark);
+            const konu = `Gecikmiş kira ödemesi - ${kiraciAdi} (${gecikmeGun} gün)`;
+            const govdeSatirlari = [
+              `${mulk} için ${tarihYaz(odeme.dueDate)} vadeli kira ödemesi gecikti.`,
+              `Kiracı: <strong>${kiraciAdi}</strong>`,
+              `Gecikme: <strong>${gecikmeGun} gün</strong> · Bekleyen tutar: <strong>${paraYaz(kalan)}</strong>`
+            ];
+
+            if (epostaAcik && malikEposta) {
+              const anahtar = ["gecikme", "eposta", malikEposta, kiraciEposta, odemeNo].join("|");
+              if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
+              else {
+                const sonuc = await epostaGonder({
+                  kime: malikEposta,
+                  konu,
+                  html: epostaSablonu("Gecikmiş kira ödemesi", govdeSatirlari)
+                });
+                gonderilmis.add(anahtar);
+                sonuc.ok ? (ozet.gonderilen += 1) : (ozet.hata += 1);
+                await kaydet({
+                  owner_id: sahip,
+                  tur: "gecikme",
+                  kanal: "eposta",
+                  alici_tur: "malik",
+                  alici: malikEposta,
+                  tenant_email: kiraciEposta,
+                  payment_id: odemeNo,
+                  durum: sonuc.ok ? "gonderildi" : "hata",
+                  hata: sonuc.hata || null
+                });
+                if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "malik e-posta: " + sonuc.hata });
+              }
+            }
+
+            if (whatsappAcik && malikTelefon && ayar.sablonGecikme) {
+              const anahtar = ["gecikme", "whatsapp", malikTelefon, kiraciEposta, odemeNo].join("|");
+              if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
+              else {
+                const sonuc = await whatsappGonder({
+                  kime: malikTelefon,
+                  sablon: ayar.sablonGecikme,
+                  dil: ayar.waDilKodu,
+                  parametreler: [kiraciAdi, paraYaz(kalan), String(gecikmeGun)]
+                });
+                gonderilmis.add(anahtar);
+                sonuc.ok ? (ozet.gonderilen += 1) : (ozet.hata += 1);
+                await kaydet({
+                  owner_id: sahip,
+                  tur: "gecikme",
+                  kanal: "whatsapp",
+                  alici_tur: "malik",
+                  alici: malikTelefon,
+                  tenant_email: kiraciEposta,
+                  payment_id: odemeNo,
+                  durum: sonuc.ok ? "gonderildi" : "hata",
+                  hata: sonuc.hata || null
+                });
+                if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "malik whatsapp: " + sonuc.hata });
+              }
+            }
+          }
+        }
+
+        // 3) Sözleşme yenileme tarihi yaklaşanlar -> kiracıya + malike bildirim
+        const sozlesme = yayin.tenant_access_data;
+        const sozlesmeTarihi = sozlesme && sozlesme.sozlesme_tarihi
+          ? sozlesme.sozlesme_tarihi
+          : sozlesme && sozlesme.sozen_tarihi
+          ? sozlesme.sozen_tarihi
+          : null;
+        const yenilemeGun = sozlesme && sozlesme.yenilemeGun
+          ? Number(sozlesme.yenilemeGun)
+          : 30;
+
+        if (sozlesmeTarihi && yenilemeGun > 0) {
+          const sozlesmeFarki = gunFarki(sozlesmeTarihi);
+          if (sozlesmeFarki >= 0 && sozlesmeFarki <= yenilemeGun) {
+            const sozlesmeKonu = `Sözleşme yenileme tarihi yaklaşıyor - ${tarihYaz(sozlesmeTarihi)}`;
+
+            // Kiracıya sözleşme yenileme hatırlatma
+            if (kiracilaraGonder) {
+              const govdeSatirlari = [
+                `Sayın ${kiraciAdi},`,
+                `${mulk} için kira sözleşmenizin yenileme tarihi yaklaşıyor.`,
+                `Yenileme tarihi: <strong>${tarihYaz(sozlesmeTarihi)}</strong>`,
+                `Lütfen sözleşmenizi süresi içinde yenileyin.`
+              ];
+
+              if (whatsappAcik && ayar.sablonSozlesmeYenileme) {
+                const anahtar = ["sozlesme-yenileme", "whatsapp", kiraciTelefon, kiraciEposta, odemeNo].join("|");
+                if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
+                else {
+                  const sonuc = await whatsappGonder({
+                    kime: kiraciTelefon,
+                    sablon: ayar.sablonSozlesmeYenileme,
+                    dil: ayar.waDilKodu,
+                    parametreler: [kiraciAdi, tarihYaz(sozlesmeTarihi)]
+                  });
+                  gonderilmis.add(anahtar);
+                  sonuc.ok ? (ozet.kiraciGonderilen += 1) : (ozet.sozlesmeHata += 1);
+                  await kaydet({
+                    owner_id: sahip,
+                    tur: "sozlesme-yenileme",
+                    kanal: "whatsapp",
+                    alici_tur: "kiraci",
+                    alici: kiraciTelefon,
+                    tenant_email: kiraciEposta,
+                    payment_id: odemeNo,
+                    durum: sonuc.ok ? "gonderildi" : "hata",
+                    hata: sonuc.hata || null
+                  });
+                  if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "kiracı whatsapp (sözleşme yenileme): " + sonuc.hata });
+                }
+              }
+            }
+
+            // Malik sözleşme yenileme bildirimi
+            if (malikeGonder) {
+              const govdeSatirlari = [
+                `${mulk} için kira sözleşmesi ${tarihYaz(sozlesmeTarihi)} tarihinde bitecek/yenilenecek.`,
+                `Kiracı: <strong>${kiraciAdi}</strong>`,
+                `Ödeme durumu: ${tutariyor(kalan)}`,
+                `Yenileme işlemi için lütfen iletişime geçin.`
+              ];
+
+              if (whatsappAcik && malikTelefon && ayar.sablonSozlesmeYenileme) {
+                const anahtar = ["sozlesme-yenileme", "whatsapp", malikTelefon, kiraciEposta, odemeNo].join("|");
+                if (gonderilmis.has(anahtar)) ozet.atlanan += 1;
+                else {
+                  const sonuc = await whatsappGonder({
+                    kime: malikTelefon,
+                    sablon: ayar.sablonSozlesmeYenileme,
+                    dil: ayar.waDilKodu,
+                    parametreler: [kiraciAdi, tarihYaz(sozlesmeTarihi)]
+                  });
+                  gonderilmis.add(anahtar);
+                  sonuc.ok ? (ozet.gonderilen += 1) : (ozet.hata += 1);
+                  await kaydet({
+                    owner_id: sahip,
+                    tur: "sozlesme-yenileme",
+                    kanal: "whatsapp",
+                    alici_tur: "malik",
+                    alici: malikTelefon,
+                    tenant_email: kiraciEposta,
+                    payment_id: odemeNo,
+                    durum: sonuc.ok ? "gonderildi" : "hata",
+                    hata: sonuc.hata || null
+                  });
+                  if (!sonuc.ok) ozet.ayrinti.push({ sahip, hata: "malik whatsapp (sözleşme yenileme): " + sonuc.hata });
+                }
+              }
             }
           }
         }
@@ -442,3 +648,7 @@ Deno.serve(async (istek) => {
 
   return json(ozet);
 });
+
+// Yardımcı fonksiyonlar
+const tutariyor = (tutar) => (tutar > 0 ? "Borcu var" : "Ödenmiş");
+const trSay = (s) => s ? Number(s) : 0;

@@ -110,3 +110,16 @@ create policy "kiraci okur" on public.tenant_access
 --
 -- Taşıma bittikten sonra eski tabloyu kaldırabilirsiniz:
 -- drop table if exists public.app_data;
+create or replace function public.profiles_rol_kilidi()
+returns trigger language plpgsql as $$
+begin
+  if new.role is distinct from old.role then
+    raise exception 'role degistirilemez';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists profiles_rol_kilidi on public.profiles;
+create trigger profiles_rol_kilidi
+before update on public.profiles
+for each row execute function public.profiles_rol_kilidi();
