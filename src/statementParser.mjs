@@ -383,6 +383,11 @@ export function satirlardanHareketlerAyrintili(satirlar) {
       ekle(satir, "Açıklama okunamadı", false);
       continue;
     }
+    const sadeAciklamaBas = trSadelestir(h.aciklama || "").trim();
+    if (!h.tarih && /^(alacak|borc|toplam)\b/.test(sadeAciklamaBas)) {
+      ekle(satir, "Ekstre toplam/özet satırı", true);
+      continue;
+    }
     hareketler.push(h);
   }
   return { hareketler, atlananlar, yoksayilanlar };
@@ -865,16 +870,7 @@ export function kisiEslesmesi(aciklama, ad) {
 }
 
 /** Açıklamada taşınmaz numarası ("C Blok 27") geçiyor mu? */
-export function birimEslesmesi(aciklama, tasinmazNo) {
-  const tokenler = trSadelestir(tasinmazNo)
-    .replace(/[^a-z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((t) => t.length >= 1 && !["blok", "daire", "no", "kat"].includes(t));
-  if (!tokenler.length) return { eslesti: false, eslesen: [] };
-  const sade = sadelesmisAciklama(aciklama);
-  const eslesen = tokenler.filter((t) => new RegExp(`(^|[^a-z0-9])${t}([^a-z0-9]|$)`).test(sade));
-  return { eslesti: eslesen.length === tokenler.length, eslesen };
-}
+export function birimEslesmesi(aciklama,tasinmazNo){const tokenler=trSadelestir(tasinmazNo).replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(x=>x.length>=1&&!["blok","daire","no","kat"].includes(x));if(!tokenler.length)return{eslesti:false,eslesen:[]};const sade=sadelesmisAciklama(aciklama),sadeBitisik=sade.replace(/([a-z])[\s.\-/]+(\d+)/g,"$1$2");const harf=tokenler.find(x=>/^[a-z]+$/.test(x)),sayi=tokenler.find(x=>/^\d+$/.test(x));if(harf&&sayi&&tokenler.length===2){const birlesik=`${harf}${sayi}`;if(new RegExp(`(^|[^a-z0-9])${birlesik}([^a-z0-9]|$)`).test(sadeBitisik)||(new RegExp(`(^|[^a-z0-9])${harf}([^a-z0-9]|$)`).test(sade)&&new RegExp(`(^|[^a-z0-9])${sayi}([^a-z0-9]|$)`).test(sade)))return{eslesti:true,eslesen:[birlesik]};}const eslesen=tokenler.filter(x=>new RegExp(`(^|[^a-z0-9])${x}([^a-z0-9]|$)`).test(sade));return{eslesti:eslesen.length===tokenler.length,eslesen};}
 
 function gunFarki(a, b) {
   const x = Date.parse(a);
@@ -918,20 +914,36 @@ function hedefleriHazirla({ payments = [], notes = [], people = [], properties =
 
   for (const n of notes) {
     if (!n || n.status === "Ödendi (Senet)") continue;
-    const t = kisi(n.tenantId) || people.find((p) => p.name === n.tenantName);
-    const m = t && t.propertyId ? mulk(t.propertyId) : null;
+    const toplam = Number(n.amount) || 0;
+    const odenen = Number(n.paidAmount) || 0;
+    const kalan = toplam - odenen;
+    if (toplam <= 0 || kalan <= 0.009) continue;
+
+    const c = n.contractId ? sozlesme(n.contractId) : null;
+    const t =
+      kisi(n.tenantId) ||
+      (c ? kisi(c.tenantId) : null) ||
+      people.find((p) => p.name === n.tenantName) ||
+      null;
+    const m =
+      mulk(n.propertyId) ||
+      (c ? mulk(c.propertyId) : null) ||
+      (t && t.propertyId ? mulk(t.propertyId) : null) ||
+      null;
+
     hedefler.push({
       tur: "senet",
       id: n.id,
-      tutar: Number(n.amount) || 0,
+      tutar: kalan,
       vade: n.dueDate || "",
       kiraciId: t ? t.id : "",
       kiraciAdi: (t && t.name) || n.tenantName || "",
       mulkId: m ? m.id : "",
-      mulk: m ? m.tasinmazNo || "" : "",
+      mulk: m ? m.tasinmazNo || m.ad || "" : "",
       etiket: `Senet ${n.senetNo || ""} · ${n.dueDate || "vade yok"}`
     });
   }
+
   return hedefler.filter((h) => h.tutar > 0);
 }
 
