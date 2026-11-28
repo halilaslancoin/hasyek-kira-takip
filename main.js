@@ -23,6 +23,9 @@ function registerAppProtocol() {
   ]);
 }
 
+
+// Electron app ready olmadan once cagrilmalidir:
+registerAppProtocol();
 function createProtocolHandler() {
   protocol.handle(PROTOCOL, (request) => {
     // hasyek://app/<yol>  ->  dist/<yol>
@@ -82,7 +85,6 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  registerAppProtocol();
   createProtocolHandler();
   createWindow();
 

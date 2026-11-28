@@ -56,6 +56,8 @@ const isoTarih = (d) =>
   ).padStart(2, "0")}`;
 
 /* -------------------------------------------------------------------------
+
+const todayStr = () => new Date().toISOString().slice(0, 10);
    KİRA SÖZLEŞMESİ OKUMA (metin katmanı + Tesseract OCR yedeği)
    -------------------------------------------------------------------------
    İki aşamalı çalışır:
