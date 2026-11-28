@@ -737,6 +737,10 @@ function metinSatirlarindanHareketler(metin) {
 
   for (let s = 0; s < satirListesi.length; s++) {
     if (tuketilen.has(s)) continue;
+    if (baslikSatiriMi(satirListesi[s].split(/\s+/)) >= 2) {
+      ekle(satirListesi[s], "Ekstre başlığı/altlığı", true);
+      continue;
+    }
 
     // Tarih önce ayıklanır; yoksa "10.09" parçası tutar sanılır.
     const ilkParca = satirdanTarih(satirListesi[s]);
