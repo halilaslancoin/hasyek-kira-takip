@@ -737,10 +737,6 @@ function metinSatirlarindanHareketler(metin) {
 
   for (let s = 0; s < satirListesi.length; s++) {
     if (tuketilen.has(s)) continue;
-    if (baslikSatiriMi(satirListesi[s].split(/\s+/)) >= 2) {
-      ekle(satirListesi[s], "Ekstre başlığı/altlığı", true);
-      continue;
-    }
 
     // Tarih önce ayıklanır; yoksa "10.09" parçası tutar sanılır.
     const ilkParca = satirdanTarih(satirListesi[s]);
@@ -781,6 +777,10 @@ function metinSatirlarindanHareketler(metin) {
     if (!secilen.length) {
       // Tarih ya da rakam taşıyan satır bir hareket olmalıydı; sessizce
       // kaybolmasın diye raporlanır (başlık/toplam satırları ayrı sayılır).
+      if (!tarih && baslikSatiriMi(satirListesi[s].split(/\s+/)) >= 2) {
+        ekle(satirListesi[s], "Ekstre başlığı/altlığı", true);
+        continue;
+      }
       if (tarih || /\d/.test(satirListesi[s])) {
         const { neden, yoksay } = metinAtlanmaNedeni(satirListesi[s], tarih);
         ekle(satirListesi[s], neden, yoksay);
