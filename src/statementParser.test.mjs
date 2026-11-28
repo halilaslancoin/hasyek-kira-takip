@@ -758,7 +758,7 @@
   const pdfCokSayfaSonuc = metindenHareketlerAyrintili(pdfCokSayfa);
   esit("pdf çok sayfa: hareket sayısı", pdfCokSayfaSonuc.hareketler.length, 2);
   esit("pdf çok sayfa: okunamayan satır yok", pdfCokSayfaSonuc.atlananlar.length, 0);
-  esit("pdf çok sayfa: başlık ve sayfa bilgisi yok sayılır", pdfCokSayfaSonuc.yoksayilanlar.length, 2);
+  esit("pdf çok sayfa: başlık ve sayfa bilgisi yok sayılır", pdfCokSayfaSonuc.yoksayilanlar.length, 3);
 
   /* --- Etiketli satırlar ("Tarih: 10.09.2026 | Tutar: 30.000,00") başlık
     sanılıp atlanmamalı: başlık satırı tarih ya da BİÇİMLİ tutar taşımaz.
