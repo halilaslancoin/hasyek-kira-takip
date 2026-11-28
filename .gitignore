@@ -10,3 +10,4 @@ release
 .env
 *.exe
 supabase/.temp/
+release/
