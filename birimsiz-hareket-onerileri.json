@@ -1,0 +1,990 @@
+[
+  {
+    "sira": 1,
+    "tarih": "2026-11-10",
+    "tutar": 252460.8,
+    "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ.",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-25",
+        "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      },
+      {
+        "id": "person-banka-26",
+        "name": "ERTUĞRUL ARSLAN KASIM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+  },
+  {
+    "sira": 2,
+    "tarih": "2026-11-10",
+    "tutar": 44000,
+    "kisi": "İBRAHİM SAFA KAYAR KASIM",
+    "etiketler": [
+      "senet",
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-25",
+        "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      },
+      {
+        "id": "person-banka-26",
+        "name": "ERTUĞRUL ARSLAN KASIM"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-20",
+        "title": "C Blok 53",
+        "amount": 44000
+      }
+    ],
+    "aciklama": "Gönd: İBRAHİM SAFA KAYAR KASIM AYI KİRA ÖDEMESİ SENET KARŞILIĞIDIR 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 3,
+    "tarih": "2026-11-09",
+    "tutar": 30000,
+    "kisi": "MUAMMER ÖZTÜRK",
+    "etiketler": [],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-12",
+        "name": "CEM ÖZTÜRK"
+      },
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-9",
+        "title": "A Blok 36",
+        "amount": 30000
+      },
+      {
+        "id": "prop-banka-32",
+        "title": "C Blok 12",
+        "amount": 30000
+      }
+    ],
+    "aciklama": "MUAMMER ÖZTÜRK sima garden E blok D:1 kira ödemesi MUAMMER ÖZTÜRK Ziraat Mobil Havale"
+  },
+  {
+    "sira": 4,
+    "tarih": "2026-11-09",
+    "tutar": 28800,
+    "kisi": "MÜBERRA KIZILTAŞ KASIM",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-25",
+        "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      },
+      {
+        "id": "person-banka-26",
+        "name": "ERTUĞRUL ARSLAN KASIM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: MÜBERRA KIZILTAŞ KASIM 2026 KİRASI A BLOK DAİRE 14 0111-QNB Bank A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 5,
+    "tarih": "2026-11-09",
+    "tutar": 39945.84,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 6,
+    "tarih": "2026-11-09",
+    "tutar": 20000,
+    "kisi": "Binnur Türk",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 7,
+    "tarih": "2026-11-09",
+    "tutar": 100000,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 8,
+    "tarih": "2026-11-09",
+    "tutar": 100000,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/27 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 9,
+    "tarih": "2026-11-09",
+    "tutar": 100000,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 10,
+    "tarih": "2026-11-09",
+    "tutar": 100000,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 11,
+    "tarih": "2026-11-09",
+    "tutar": 100000,
+    "kisi": "YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+  },
+  {
+    "sira": 12,
+    "tarih": "2026-11-08",
+    "tutar": 26000,
+    "kisi": "ZÜBEYDE TEKNECİ",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-25",
+        "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      },
+      {
+        "id": "person-banka-26",
+        "name": "ERTUĞRUL ARSLAN KASIM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: ZÜBEYDE TEKNECİ C BLOK DAİRE 8 KASIM AYI KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 13,
+    "tarih": "2026-11-06",
+    "tutar": 40000,
+    "kisi": "Pınar Ebiri",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: Pınar Ebiri 43 B DAİRE 9 0157-Enpara Bank A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 14,
+    "tarih": "2026-11-05",
+    "tutar": 100000,
+    "kisi": "MUHAMMED UYANIK",
+    "etiketler": [
+      "senet",
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-21",
+        "name": "MURAT UYANIK"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-21",
+        "title": "Küçük Dükkan",
+        "amount": 100000
+      }
+    ],
+    "aciklama": "Gönd: MUHAMMED UYANIK Kira ödemesi senet karşılığı 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 15,
+    "tarih": "2026-11-05",
+    "tutar": 29240,
+    "kisi": "FATMA NUR ÖZKAN",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-40",
+        "name": "Gülseren Özkan"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: FATMA NUR ÖZKAN 05.11.2026- kira ödemesi 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 16,
+    "tarih": "2026-11-05",
+    "tutar": 44018,
+    "kisi": "GÜRCAN MASYAN",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-51",
+        "title": "A Blok 46",
+        "amount": 44018
+      }
+    ],
+    "aciklama": "Gönd: GÜRCAN MASYAN D BLOK DAİRE 46 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 17,
+    "tarih": "2026-11-04",
+    "tutar": 35000,
+    "kisi": "SALİM KINALI SALİM KINALI tarafından aktarılan",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-36",
+        "name": "ALİ ÇAKIR"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-24",
+        "title": "B Blok 51",
+        "amount": 35000
+      }
+    ],
+    "aciklama": "Gönd: SALİM KINALI SALİM KINALI tarafından aktarılan 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 18,
+    "tarih": "2026-11-04",
+    "tutar": 45352,
+    "kisi": "ASLI ZEYBEK",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-16",
+        "name": "ZEYNEP ONUR"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-25",
+        "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      },
+      {
+        "id": "person-banka-26",
+        "name": "ERTUĞRUL ARSLAN KASIM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: ASLI ZEYBEK Kasım Ayı Kira Onur Zeybek 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 19,
+    "tarih": "2026-11-03",
+    "tutar": 28000,
+    "kisi": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ",
+    "etiketler": [],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ Ziraat Mobil H"
+  },
+  {
+    "sira": 20,
+    "tarih": "2026-11-02",
+    "tutar": 45000,
+    "kisi": "ADNAN BİBER",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: ADNAN BİBER 0046-Akbank T.A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 21,
+    "tarih": "2026-10-30",
+    "tutar": 67000,
+    "kisi": "EBUBEKİR ÖZBÜLBÜL",
+    "etiketler": [
+      "depozito",
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: EBUBEKİR ÖZBÜLBÜL Ekim ayı kira, Depozito 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 22,
+    "tarih": "2026-10-27",
+    "tutar": 39700,
+    "kisi": "ev",
+    "etiketler": [
+      "not-kontrol"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "ev kirası sanat karşılığı AFSANEH ALMASI Ziraat Mobil Havale"
+  },
+  {
+    "sira": 23,
+    "tarih": "2026-10-26",
+    "tutar": 37500,
+    "kisi": "HACI AHMET ORAKCI B.",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-5",
+        "name": "Ahmet Batuhan Baştekin"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-46",
+        "name": "AHMET CEVDET ÖZBAHAR"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: HACI AHMET ORAKCI B. 21 / 2026 kira. 0046-Akbank T.A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 24,
+    "tarih": "2026-10-26",
+    "tutar": 35000,
+    "kisi": "SELVER AKÇAN SİMA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-24",
+        "title": "B Blok 51",
+        "amount": 35000
+      }
+    ],
+    "aciklama": "Gönd: SELVER AKÇAN SİMA GARDEN D BLOK DAİRE 28 KİR BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 25,
+    "tarih": "2026-10-21",
+    "tutar": 30185,
+    "kisi": "PAKİZE AKGÜL EKİM KİRA",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: PAKİZE AKGÜL EKİM KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 26,
+    "tarih": "2026-10-20",
+    "tutar": 52800,
+    "kisi": "Ekim",
+    "etiketler": [
+      "senet"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Ekim 2026 Kira ve senet ödemesi ABDULLAH ÖNDER Ziraat Mobil Havale"
+  },
+  {
+    "sira": 27,
+    "tarih": "2026-10-19",
+    "tutar": 35000,
+    "kisi": "Fatura",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-24",
+        "title": "B Blok 51",
+        "amount": 35000
+      }
+    ],
+    "aciklama": "Fatura bedeli kira İSKA AYAKKABI KUYUMCULUK İS-KA AYAKKABI KUYUMCULUK KON.GIDA PET.SAN.TİC.LTD.Ş Ziraat Mobil Havale"
+  },
+  {
+    "sira": 28,
+    "tarih": "2026-10-18",
+    "tutar": 40000,
+    "kisi": "MERVE ÇELİK",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: MERVE ÇELİK Kira Bedeli 0111-QNB Bank A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 29,
+    "tarih": "2026-10-16",
+    "tutar": 37500,
+    "kisi": "NAVID PAKNAMEH",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: NAVID PAKNAMEH EKIM KIRASI 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 30,
+    "tarih": "2026-10-16",
+    "tutar": 35000,
+    "kisi": "RUKİYE DEMİRCİ KİRA ÖDEMESİ",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-30",
+        "name": "BARAN EMİR YURT"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-24",
+        "title": "B Blok 51",
+        "amount": 35000
+      }
+    ],
+    "aciklama": "Gönd: RUKİYE DEMİRCİ KİRA ÖDEMESİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 31,
+    "tarih": "2026-10-15",
+    "tutar": 47800,
+    "kisi": "EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ",
+    "etiketler": [],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ 0064-T.İŞ BANKASI A.S."
+  },
+  {
+    "sira": 32,
+    "tarih": "2026-10-15",
+    "tutar": 22300,
+    "kisi": "ÖMER BİLGİN",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: ÖMER BİLGİN Ekim Ayı Kira Bedeli- Sima Garden Sitesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 33,
+    "tarih": "2026-10-12",
+    "tutar": 35700,
+    "kisi": "SILA IŞIK",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: SILA IŞIK 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 34,
+    "tarih": "2026-10-12",
+    "tutar": 192000,
+    "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ.",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+  },
+  {
+    "sira": 35,
+    "tarih": "2026-10-12",
+    "tutar": 45000,
+    "kisi": "OUMAROU DAO",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      }
+    ],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: OUMAROU DAO EKIM AY KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+  },
+  {
+    "sira": 36,
+    "tarih": "2026-10-12",
+    "tutar": 27000,
+    "kisi": "MRN",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [
+      {
+        "id": "person-banka-15",
+        "name": "NİLÜFER DURMAZ SİMA"
+      },
+      {
+        "id": "person-banka-19",
+        "name": "DAVENDRA NAIDOO KİRA"
+      },
+      {
+        "id": "person-banka-34",
+        "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      },
+      {
+        "id": "person-banka-35",
+        "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ"
+      },
+      {
+        "id": "person-banka-41",
+        "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA"
+      },
+      {
+        "id": "person-banka-47",
+        "name": "BEDİRHAN ÖMER AKSOY EKİM"
+      },
+      {
+        "id": "person-banka-48",
+        "name": "İBRAHİM ŞİMŞEKLER SİMA"
+      }
+    ],
+    "tutarEslesenDaireler": [
+      {
+        "id": "prop-banka-10",
+        "title": "E Blok 43",
+        "amount": 27000
+      },
+      {
+        "id": "prop-banka-38",
+        "title": "C Blok 50",
+        "amount": 27000
+      },
+      {
+        "id": "prop-banka-49",
+        "title": "E Blok 32",
+        "amount": 27000
+      }
+    ],
+    "aciklama": "Gönd: MRN 34 İNŞAAT OTOMOTİV SANAYİ TİCAR SİMA GARDEN B BLOK DAİRE.13 EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş."
+  },
+  {
+    "sira": 37,
+    "tarih": "2026-10-11",
+    "tutar": 26796,
+    "kisi": "Binnur Türk",
+    "etiketler": [
+      "kurumsal"
+    ],
+    "kisiOnerileri": [],
+    "tutarEslesenDaireler": [],
+    "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+  }
+]

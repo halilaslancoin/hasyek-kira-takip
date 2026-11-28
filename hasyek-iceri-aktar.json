@@ -1,0 +1,2067 @@
+{
+  "generatedAt": "2026-11-28T20:01:23.131Z",
+  "summary": {
+    "propertiesCount": 51,
+    "peopleCount": 51,
+    "contractsCount": 51,
+    "paymentsCount": 55,
+    "unmatchedUnitPaymentsCount": 37
+  },
+  "properties": [
+    {
+      "id": "prop-banka-1",
+      "title": "B Blok 42",
+      "unitNo": "B Blok 42",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-2",
+      "title": "E Blok 50",
+      "unitNo": "E Blok 50",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-3",
+      "title": "D Blok 22",
+      "unitNo": "D Blok 22",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-4",
+      "title": "A Blok 44",
+      "unitNo": "A Blok 44",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-5",
+      "title": "A Blok 3",
+      "unitNo": "A Blok 3",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-6",
+      "title": "C Blok 36",
+      "unitNo": "C Blok 36",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-7",
+      "title": "B Blok 11",
+      "unitNo": "B Blok 11",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-8",
+      "title": "E Blok 27",
+      "unitNo": "E Blok 27",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-9",
+      "title": "A Blok 36",
+      "unitNo": "A Blok 36",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-10",
+      "title": "E Blok 43",
+      "unitNo": "E Blok 43",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-11",
+      "title": "B Blok 52",
+      "unitNo": "B Blok 52",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-12",
+      "title": "D Blok 37",
+      "unitNo": "D Blok 37",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-13",
+      "title": "A Blok 34",
+      "unitNo": "A Blok 34",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-14",
+      "title": "E Blok 54",
+      "unitNo": "E Blok 54",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-15",
+      "title": "B Blok 7",
+      "unitNo": "B Blok 7",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-16",
+      "title": "D Blok 7",
+      "unitNo": "D Blok 7",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-17",
+      "title": "D Blok 33",
+      "unitNo": "D Blok 33",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-18",
+      "title": "D Blok 30",
+      "unitNo": "D Blok 30",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-19",
+      "title": "D Blok 8",
+      "unitNo": "D Blok 8",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-20",
+      "title": "C Blok 53",
+      "unitNo": "C Blok 53",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-21",
+      "title": "Küçük Dükkan",
+      "unitNo": "Küçük Dükkan",
+      "site": "Ticari",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-22",
+      "title": "C Blok 13",
+      "unitNo": "C Blok 13",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-23",
+      "title": "D Blok 9",
+      "unitNo": "D Blok 9",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-24",
+      "title": "B Blok 51",
+      "unitNo": "B Blok 51",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-25",
+      "title": "B Blok 32",
+      "unitNo": "B Blok 32",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-26",
+      "title": "D Blok 32",
+      "unitNo": "D Blok 32",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-27",
+      "title": "A Blok 6",
+      "unitNo": "A Blok 6",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-28",
+      "title": "E Blok 47",
+      "unitNo": "E Blok 47",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-29",
+      "title": "E Blok 41",
+      "unitNo": "E Blok 41",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-30",
+      "title": "B Blok 39",
+      "unitNo": "B Blok 39",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-31",
+      "title": "D Blok 1",
+      "unitNo": "D Blok 1",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-32",
+      "title": "C Blok 12",
+      "unitNo": "C Blok 12",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-33",
+      "title": "B Blok 12",
+      "unitNo": "B Blok 12",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-34",
+      "title": "D Blok 27",
+      "unitNo": "D Blok 27",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-35",
+      "title": "C Blok 34",
+      "unitNo": "C Blok 34",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-36",
+      "title": "B Blok 5",
+      "unitNo": "B Blok 5",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-37",
+      "title": "E Blok 16",
+      "unitNo": "E Blok 16",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-38",
+      "title": "C Blok 50",
+      "unitNo": "C Blok 50",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-39",
+      "title": "B Blok 50",
+      "unitNo": "B Blok 50",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-40",
+      "title": "E Blok 52",
+      "unitNo": "E Blok 52",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-41",
+      "title": "C Blok 54",
+      "unitNo": "C Blok 54",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-42",
+      "title": "B Blok 18",
+      "unitNo": "B Blok 18",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-43",
+      "title": "E Blok 42",
+      "unitNo": "E Blok 42",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-44",
+      "title": "D Blok 3",
+      "unitNo": "D Blok 3",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-45",
+      "title": "B Blok 16",
+      "unitNo": "B Blok 16",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-46",
+      "title": "B Blok 55",
+      "unitNo": "B Blok 55",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-47",
+      "title": "B Blok 17",
+      "unitNo": "B Blok 17",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-48",
+      "title": "A Blok 37",
+      "unitNo": "A Blok 37",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-49",
+      "title": "E Blok 32",
+      "unitNo": "E Blok 32",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-50",
+      "title": "A Blok 2",
+      "unitNo": "A Blok 2",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "prop-banka-51",
+      "title": "A Blok 46",
+      "unitNo": "A Blok 46",
+      "site": "Sima Garden",
+      "source": "bank_statement_import"
+    }
+  ],
+  "people": [
+    {
+      "id": "person-banka-1",
+      "name": "Gönd: Bülent Volkan Bağcı",
+      "aliases": [
+        "Gönd: Bülent Volkan Bağcı"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-2",
+      "name": "ABDURRAHMAN YILMAZ",
+      "aliases": [
+        "ABDURRAHMAN YILMAZ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-3",
+      "name": "UMUT NALBANTOĞLU",
+      "aliases": [
+        "UMUT NALBANTOĞLU"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-4",
+      "name": "DUYGU SCHOENMAKERS A",
+      "aliases": [
+        "DUYGU SCHOENMAKERS A"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-5",
+      "name": "Ahmet Batuhan Baştekin",
+      "aliases": [
+        "Ahmet Batuhan Baştekin"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-6",
+      "name": "SEDA BULDAN C",
+      "aliases": [
+        "SEDA BULDAN C"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-7",
+      "name": "ZAFER EROĞLU",
+      "aliases": [
+        "ZAFER EROĞLU"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-8",
+      "name": "SİBEL",
+      "aliases": [
+        "SİBEL"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-9",
+      "name": "MERVEGÜL GÖKÇİMEN A",
+      "aliases": [
+        "MERVEGÜL GÖKÇİMEN A"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-10",
+      "name": "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43",
+      "aliases": [
+        "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-11",
+      "name": "NİHAN MEMİŞ",
+      "aliases": [
+        "NİHAN MEMİŞ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-12",
+      "name": "CEM ÖZTÜRK",
+      "aliases": [
+        "CEM ÖZTÜRK"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-13",
+      "name": "ZEHRA AKMAZ",
+      "aliases": [
+        "ZEHRA AKMAZ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-14",
+      "name": "BORA UĞUR AĞAÇEKEN E",
+      "aliases": [
+        "BORA UĞUR AĞAÇEKEN E"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-15",
+      "name": "NİLÜFER DURMAZ SİMA GARDEN SİTESİ",
+      "aliases": [
+        "NİLÜFER DURMAZ SİMA GARDEN SİTESİ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-16",
+      "name": "ZEYNEP ONUR",
+      "aliases": [
+        "ZEYNEP ONUR"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-17",
+      "name": "SUAT NOHUTÇU",
+      "aliases": [
+        "SUAT NOHUTÇU"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-18",
+      "name": "SUAT NOHUTÇU",
+      "aliases": [
+        "SUAT NOHUTÇU"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-19",
+      "name": "DAVENDRA NAIDOO KİRA D",
+      "aliases": [
+        "DAVENDRA NAIDOO KİRA D"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-20",
+      "name": "KIVANÇ ER",
+      "aliases": [
+        "KIVANÇ ER"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-21",
+      "name": "MURAT UYANIK",
+      "aliases": [
+        "MURAT UYANIK"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-22",
+      "name": "SERGEN DİLBAZ",
+      "aliases": [
+        "SERGEN DİLBAZ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-23",
+      "name": "UĞUR DÜLGER",
+      "aliases": [
+        "UĞUR DÜLGER"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-24",
+      "name": "MELİH AĞDAĞ",
+      "aliases": [
+        "MELİH AĞDAĞ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-25",
+      "name": "MOHAMMAD HOSSEIN IPAKCHI KASIM",
+      "aliases": [
+        "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-26",
+      "name": "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "aliases": [
+        "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-27",
+      "name": "HASAN HAMDAN",
+      "aliases": [
+        "HASAN HAMDAN"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-28",
+      "name": "HÜSEYİN ŞEVKİ SIDAL",
+      "aliases": [
+        "HÜSEYİN ŞEVKİ SIDAL"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-29",
+      "name": "AIDA NOURBAKHSH",
+      "aliases": [
+        "AIDA NOURBAKHSH"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-30",
+      "name": "BARAN EMİR YURT",
+      "aliases": [
+        "BARAN EMİR YURT"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-31",
+      "name": "SEDA GÜNER D",
+      "aliases": [
+        "SEDA GÜNER D"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-32",
+      "name": "ADAM KHODR",
+      "aliases": [
+        "ADAM KHODR"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-33",
+      "name": "YASİN ŞENKARDEŞ",
+      "aliases": [
+        "YASİN ŞENKARDEŞ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-34",
+      "name": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce",
+      "aliases": [
+        "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-35",
+      "name": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C",
+      "aliases": [
+        "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-36",
+      "name": "ALİ ÇAKIR",
+      "aliases": [
+        "ALİ ÇAKIR"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-37",
+      "name": "ŞAHİN KURTOĞLU",
+      "aliases": [
+        "ŞAHİN KURTOĞLU"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-38",
+      "name": "Gönd: SADIK ŞENOL Sadık Şenol C-50",
+      "aliases": [
+        "Gönd: SADIK ŞENOL Sadık Şenol C-50"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-39",
+      "name": "BURCU SARUL",
+      "aliases": [
+        "BURCU SARUL"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-40",
+      "name": "Gülseren Özkan",
+      "aliases": [
+        "Gülseren Özkan"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-41",
+      "name": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN",
+      "aliases": [
+        "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-42",
+      "name": "EREN MANGIR EREN MANGİR SİMAGARDEN",
+      "aliases": [
+        "EREN MANGIR EREN MANGİR SİMAGARDEN"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-43",
+      "name": "Mithat Akdemir",
+      "aliases": [
+        "Mithat Akdemir"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-44",
+      "name": "MURAT BAYRAK",
+      "aliases": [
+        "MURAT BAYRAK"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-45",
+      "name": "İLAYDA İCLAL YÜCE",
+      "aliases": [
+        "İLAYDA İCLAL YÜCE"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-46",
+      "name": "Gönd: AHMET CEVDET ÖZBAHAR 15",
+      "aliases": [
+        "Gönd: AHMET CEVDET ÖZBAHAR 15"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-47",
+      "name": "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale",
+      "aliases": [
+        "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-48",
+      "name": "İBRAHİM ŞİMŞEKLER SİMA",
+      "aliases": [
+        "İBRAHİM ŞİMŞEKLER SİMA"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-49",
+      "name": "MUSTAFA SÖNMEZ",
+      "aliases": [
+        "MUSTAFA SÖNMEZ"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-50",
+      "name": "BERKAY KAFALI",
+      "aliases": [
+        "BERKAY KAFALI"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "person-banka-51",
+      "name": "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "aliases": [
+        "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+      ],
+      "role": "tenant",
+      "source": "bank_statement_import"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "contract-banka-1",
+      "propertyId": "prop-banka-1",
+      "tenantId": "person-banka-1",
+      "monthlyRent": 48020,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-2",
+      "propertyId": "prop-banka-2",
+      "tenantId": "person-banka-2",
+      "monthlyRent": 44800,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-3",
+      "propertyId": "prop-banka-3",
+      "tenantId": "person-banka-3",
+      "monthlyRent": 48027.6,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-4",
+      "propertyId": "prop-banka-4",
+      "tenantId": "person-banka-4",
+      "monthlyRent": 43000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-5",
+      "propertyId": "prop-banka-5",
+      "tenantId": "person-banka-5",
+      "monthlyRent": 47200,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-6",
+      "propertyId": "prop-banka-6",
+      "tenantId": "person-banka-6",
+      "monthlyRent": 32000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-7",
+      "propertyId": "prop-banka-7",
+      "tenantId": "person-banka-7",
+      "monthlyRent": 17000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-8",
+      "propertyId": "prop-banka-8",
+      "tenantId": "person-banka-8",
+      "monthlyRent": 42000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-9",
+      "propertyId": "prop-banka-9",
+      "tenantId": "person-banka-9",
+      "monthlyRent": 30000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-10",
+      "propertyId": "prop-banka-10",
+      "tenantId": "person-banka-10",
+      "monthlyRent": 27000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-11",
+      "propertyId": "prop-banka-11",
+      "tenantId": "person-banka-11",
+      "monthlyRent": 48800,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-12",
+      "propertyId": "prop-banka-12",
+      "tenantId": "person-banka-12",
+      "monthlyRent": 50100,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-13",
+      "propertyId": "prop-banka-13",
+      "tenantId": "person-banka-13",
+      "monthlyRent": 48600,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-14",
+      "propertyId": "prop-banka-14",
+      "tenantId": "person-banka-14",
+      "monthlyRent": 37000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-15",
+      "propertyId": "prop-banka-15",
+      "tenantId": "person-banka-15",
+      "monthlyRent": 34000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-16",
+      "propertyId": "prop-banka-16",
+      "tenantId": "person-banka-16",
+      "monthlyRent": 50000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-17",
+      "propertyId": "prop-banka-17",
+      "tenantId": "person-banka-17",
+      "monthlyRent": 36900,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-18",
+      "propertyId": "prop-banka-18",
+      "tenantId": "person-banka-18",
+      "monthlyRent": 35500,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-19",
+      "propertyId": "prop-banka-19",
+      "tenantId": "person-banka-19",
+      "monthlyRent": 33000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-20",
+      "propertyId": "prop-banka-20",
+      "tenantId": "person-banka-20",
+      "monthlyRent": 44000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-21",
+      "propertyId": "prop-banka-21",
+      "tenantId": "person-banka-21",
+      "monthlyRent": 100000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-22",
+      "propertyId": "prop-banka-22",
+      "tenantId": "person-banka-22",
+      "monthlyRent": 46630,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-23",
+      "propertyId": "prop-banka-23",
+      "tenantId": "person-banka-23",
+      "monthlyRent": 36000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-24",
+      "propertyId": "prop-banka-24",
+      "tenantId": "person-banka-24",
+      "monthlyRent": 35000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-25",
+      "propertyId": "prop-banka-25",
+      "tenantId": "person-banka-25",
+      "monthlyRent": 35650,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-26",
+      "propertyId": "prop-banka-26",
+      "tenantId": "person-banka-26",
+      "monthlyRent": 59000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-27",
+      "propertyId": "prop-banka-27",
+      "tenantId": "person-banka-27",
+      "monthlyRent": 56670,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-28",
+      "propertyId": "prop-banka-28",
+      "tenantId": "person-banka-28",
+      "monthlyRent": 49000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-29",
+      "propertyId": "prop-banka-29",
+      "tenantId": "person-banka-29",
+      "monthlyRent": 21000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-30",
+      "propertyId": "prop-banka-30",
+      "tenantId": "person-banka-30",
+      "monthlyRent": 34280,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-31",
+      "propertyId": "prop-banka-31",
+      "tenantId": "person-banka-31",
+      "monthlyRent": 46280,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-32",
+      "propertyId": "prop-banka-32",
+      "tenantId": "person-banka-32",
+      "monthlyRent": 30000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-33",
+      "propertyId": "prop-banka-33",
+      "tenantId": "person-banka-33",
+      "monthlyRent": 44961.6,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-34",
+      "propertyId": "prop-banka-34",
+      "tenantId": "person-banka-34",
+      "monthlyRent": 46687,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-35",
+      "propertyId": "prop-banka-35",
+      "tenantId": "person-banka-35",
+      "monthlyRent": 48000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-36",
+      "propertyId": "prop-banka-36",
+      "tenantId": "person-banka-36",
+      "monthlyRent": 19000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-37",
+      "propertyId": "prop-banka-37",
+      "tenantId": "person-banka-37",
+      "monthlyRent": 18000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-38",
+      "propertyId": "prop-banka-38",
+      "tenantId": "person-banka-38",
+      "monthlyRent": 27000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-39",
+      "propertyId": "prop-banka-39",
+      "tenantId": "person-banka-39",
+      "monthlyRent": 43640,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-40",
+      "propertyId": "prop-banka-40",
+      "tenantId": "person-banka-40",
+      "monthlyRent": 47600,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-41",
+      "propertyId": "prop-banka-41",
+      "tenantId": "person-banka-41",
+      "monthlyRent": 42000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-42",
+      "propertyId": "prop-banka-42",
+      "tenantId": "person-banka-42",
+      "monthlyRent": 53000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-43",
+      "propertyId": "prop-banka-43",
+      "tenantId": "person-banka-43",
+      "monthlyRent": 49000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-44",
+      "propertyId": "prop-banka-44",
+      "tenantId": "person-banka-44",
+      "monthlyRent": 19000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-45",
+      "propertyId": "prop-banka-45",
+      "tenantId": "person-banka-45",
+      "monthlyRent": 17000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-46",
+      "propertyId": "prop-banka-46",
+      "tenantId": "person-banka-46",
+      "monthlyRent": 55000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-47",
+      "propertyId": "prop-banka-47",
+      "tenantId": "person-banka-47",
+      "monthlyRent": 21000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-48",
+      "propertyId": "prop-banka-48",
+      "tenantId": "person-banka-48",
+      "monthlyRent": 53000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-49",
+      "propertyId": "prop-banka-49",
+      "tenantId": "person-banka-49",
+      "monthlyRent": 27000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-50",
+      "propertyId": "prop-banka-50",
+      "tenantId": "person-banka-50",
+      "monthlyRent": 33000,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "contract-banka-51",
+      "propertyId": "prop-banka-51",
+      "tenantId": "person-banka-51",
+      "monthlyRent": 44018,
+      "currency": "TRY",
+      "status": "active",
+      "source": "bank_statement_import"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-banka-1-1",
+      "propertyId": "prop-banka-1",
+      "tenantId": "person-banka-1",
+      "contractId": "contract-banka-1",
+      "date": "2026-11-10",
+      "amount": 48020,
+      "description": "Gönd: Bülent Volkan Bağcı Kasım ayı kira bedeli b 42 0157-Enpara Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-1-2",
+      "propertyId": "prop-banka-1",
+      "tenantId": "person-banka-1",
+      "contractId": "contract-banka-1",
+      "date": "2026-10-12",
+      "amount": 48020,
+      "description": "Gönd: Bülent Volkan Bağcı Ekim ayı kira bedeli b 42 0157-Enpara Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-2-1",
+      "propertyId": "prop-banka-2",
+      "tenantId": "person-banka-2",
+      "contractId": "contract-banka-2",
+      "date": "2026-11-09",
+      "amount": 44800,
+      "description": "Gönd: ABDURRAHMAN YILMAZ E 50 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-3-1",
+      "propertyId": "prop-banka-3",
+      "tenantId": "person-banka-3",
+      "contractId": "contract-banka-3",
+      "date": "2026-11-09",
+      "amount": 4000,
+      "description": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-3-2",
+      "propertyId": "prop-banka-3",
+      "tenantId": "person-banka-3",
+      "contractId": "contract-banka-3",
+      "date": "2026-11-09",
+      "amount": 48027.6,
+      "description": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-3-3",
+      "propertyId": "prop-banka-3",
+      "tenantId": "person-banka-3",
+      "contractId": "contract-banka-3",
+      "date": "2026-10-24",
+      "amount": 4000,
+      "description": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-3-4",
+      "propertyId": "prop-banka-3",
+      "tenantId": "person-banka-3",
+      "contractId": "contract-banka-3",
+      "date": "2026-10-13",
+      "amount": 48027.6,
+      "description": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-4-1",
+      "propertyId": "prop-banka-4",
+      "tenantId": "person-banka-4",
+      "contractId": "contract-banka-4",
+      "date": "2026-11-09",
+      "amount": 43000,
+      "description": "Gönd: DUYGU SCHOENMAKERS A Blok Daire 44, KASIM2026 KİRA Ödemesi-43.000TL- 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-5-1",
+      "propertyId": "prop-banka-5",
+      "tenantId": "person-banka-5",
+      "contractId": "contract-banka-5",
+      "date": "2026-11-07",
+      "amount": 47200,
+      "description": "Gönd: Ahmet Batuhan Baştekin Kasım AYI KİRASI, SİMA GARDEN A3 0157-Enpara Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-6-1",
+      "propertyId": "prop-banka-6",
+      "tenantId": "person-banka-6",
+      "contractId": "contract-banka-6",
+      "date": "2026-11-06",
+      "amount": 32000,
+      "description": "Gönd: SEDA BULDAN C blok daire 36 kira ödemesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-7-1",
+      "propertyId": "prop-banka-7",
+      "tenantId": "person-banka-7",
+      "contractId": "contract-banka-7",
+      "date": "2026-11-06",
+      "amount": 17000,
+      "description": "Gönd: ZAFER EROĞLU B 11 sima garden kasım ayı kira ücretidir. 0125-Burgan Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-8-1",
+      "propertyId": "prop-banka-8",
+      "tenantId": "person-banka-8",
+      "contractId": "contract-banka-8",
+      "date": "2026-11-06",
+      "amount": 42000,
+      "description": "Gönd: SİBEL AY Sima Garden E27 Arda Ay 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-9-1",
+      "propertyId": "prop-banka-9",
+      "tenantId": "person-banka-9",
+      "contractId": "contract-banka-9",
+      "date": "2026-11-05",
+      "amount": 30000,
+      "description": "Gönd: MERVEGÜL GÖKÇİMEN A blok 36 kira bedeli 0046-Akbank T.A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-10-1",
+      "propertyId": "prop-banka-10",
+      "tenantId": "person-banka-10",
+      "contractId": "contract-banka-10",
+      "date": "2026-11-05",
+      "amount": 27000,
+      "description": "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43 kira ödemesi 0046-Akbank T.A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-11-1",
+      "propertyId": "prop-banka-11",
+      "tenantId": "person-banka-11",
+      "contractId": "contract-banka-11",
+      "date": "2026-11-05",
+      "amount": 48800,
+      "description": "Gönd: NİHAN MEMİŞ B52 Sima Garden Kasım Ayı Kira 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-12-1",
+      "propertyId": "prop-banka-12",
+      "tenantId": "person-banka-12",
+      "contractId": "contract-banka-12",
+      "date": "2026-11-04",
+      "amount": 50100,
+      "description": "Gönd: CEM ÖZTÜRK SIMA GARDEN D BLOK DAIRE 37 AYLIK KIRA BEDELI CEM OZTURK 0064-T.İŞ BANKASI A.S.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-13-1",
+      "propertyId": "prop-banka-13",
+      "tenantId": "person-banka-13",
+      "contractId": "contract-banka-13",
+      "date": "2026-11-04",
+      "amount": 48600,
+      "description": "ZEHRA AKMAZ Sima garden sitesi A34 Kasım 2026 kira ödemesi ZEHRA AKMAZ Ziraat Mobil Havale",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-14-1",
+      "propertyId": "prop-banka-14",
+      "tenantId": "person-banka-14",
+      "contractId": "contract-banka-14",
+      "date": "2026-11-03",
+      "amount": 37000,
+      "description": "Gönd: BORA UĞUR AĞAÇEKEN E Blok D.54 Kasım ayı kira bedeli 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-15-1",
+      "propertyId": "prop-banka-15",
+      "tenantId": "person-banka-15",
+      "contractId": "contract-banka-15",
+      "date": "2026-11-02",
+      "amount": 34000,
+      "description": "Gönd: NİLÜFER DURMAZ SİMA GARDEN SİTESİ B7 KASIM 2026 EV KİRASI ÖDENDİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-16-1",
+      "propertyId": "prop-banka-16",
+      "tenantId": "person-banka-16",
+      "contractId": "contract-banka-16",
+      "date": "2026-11-02",
+      "amount": 50000,
+      "description": "Gönd: ZEYNEP ONUR Sima Garden D7 kasım ayı kira bedeli Gönderen: ZEYNEP ONUR, Alıcı: HAS YEK YAPI İNŞAAT TİCARET A.Ş., G",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-17-1",
+      "propertyId": "prop-banka-17",
+      "tenantId": "person-banka-17",
+      "contractId": "contract-banka-17",
+      "date": "2026-11-02",
+      "amount": 36900,
+      "description": "Gönd: SUAT NOHUTÇU sima garden sitesi Kasım 2026 kira ücreti/Suat Nohutçu D Blok Daire 33 0064-Türkiye İş Bankası A.Ş. F",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-18-1",
+      "propertyId": "prop-banka-18",
+      "tenantId": "person-banka-18",
+      "contractId": "contract-banka-18",
+      "date": "2026-11-02",
+      "amount": 35500,
+      "description": "Gönd: SUAT NOHUTÇU sima garden sitesi Kasım 2026 kira ücreti/Veysel Nohutçu D Blok Daire 30 0064-Türkiye İş Bankası A.Ş.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-19-1",
+      "propertyId": "prop-banka-19",
+      "tenantId": "person-banka-19",
+      "contractId": "contract-banka-19",
+      "date": "2026-11-02",
+      "amount": 33000,
+      "description": "Gönd: DAVENDRA NAIDOO KİRA D BLOK NO 8 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-20-1",
+      "propertyId": "prop-banka-20",
+      "tenantId": "person-banka-20",
+      "contractId": "contract-banka-20",
+      "date": "2026-11-02",
+      "amount": 44000,
+      "description": "Gönd: KIVANÇ ER Sima Garden C Blok Daire 53 ün kasım ayı kira ücretidir. 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-21-1",
+      "propertyId": "prop-banka-21",
+      "tenantId": "person-banka-21",
+      "contractId": "contract-banka-21",
+      "date": "2026-11-01",
+      "amount": 100000,
+      "description": "Gönd: MURAT UYANIK kasım kira küçük dükkan 0134-Denizbank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-22-1",
+      "propertyId": "prop-banka-22",
+      "tenantId": "person-banka-22",
+      "contractId": "contract-banka-22",
+      "date": "2026-11-01",
+      "amount": 46630,
+      "description": "Gönd: SERGEN DİLBAZ Sima garden sitesi c blok daire 13 kira ödemesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-23-1",
+      "propertyId": "prop-banka-23",
+      "tenantId": "person-banka-23",
+      "contractId": "contract-banka-23",
+      "date": "2026-11-01",
+      "amount": 36000,
+      "description": "Gönd: UĞUR DÜLGER Sima Garden D blok Daire 9 Kasım 2026 Kira ve Senet Ücreti 0067-Yapı ve Kredi Bankası A.Ş. FAST işlem",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-24-1",
+      "propertyId": "prop-banka-24",
+      "tenantId": "person-banka-24",
+      "contractId": "contract-banka-24",
+      "date": "2026-11-01",
+      "amount": 35000,
+      "description": "Gönd: MELİH AĞDAĞ Kira ödemesi B 51 Sima garden 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-25-1",
+      "propertyId": "prop-banka-25",
+      "tenantId": "person-banka-25",
+      "contractId": "contract-banka-25",
+      "date": "2026-10-31",
+      "amount": 35650,
+      "description": "Gönd: MOHAMMAD HOSSEIN IPAKCHI KASIM AYI KİRA BEDELİ - B32 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-26-1",
+      "propertyId": "prop-banka-26",
+      "tenantId": "person-banka-26",
+      "contractId": "contract-banka-26",
+      "date": "2026-10-31",
+      "amount": 59000,
+      "description": "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-27-1",
+      "propertyId": "prop-banka-27",
+      "tenantId": "person-banka-27",
+      "contractId": "contract-banka-27",
+      "date": "2026-10-31",
+      "amount": 56670,
+      "description": "Gönd: HASAN HAMDAN Kira ödemesi Sima Garden A blok Daire 6 (Hasan Hamdan) 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-28-1",
+      "propertyId": "prop-banka-28",
+      "tenantId": "person-banka-28",
+      "contractId": "contract-banka-28",
+      "date": "2026-10-30",
+      "amount": 49000,
+      "description": "Gönd: HÜSEYİN ŞEVKİ SIDAL sima garden E blok daire 47 kasım ayı Senet karşılığı kira ödemesi 0203-Albaraka Türk Katılım",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-29-1",
+      "propertyId": "prop-banka-29",
+      "tenantId": "person-banka-29",
+      "contractId": "contract-banka-29",
+      "date": "2026-10-30",
+      "amount": 21000,
+      "description": "Gönd: AIDA NOURBAKHSH Ay kirası - E41 - Sima Garden - Aida Nourbakhsh ve Mohammadreza Jafaritajarogh 0046-Akbank T.A.Ş.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-30-1",
+      "propertyId": "prop-banka-30",
+      "tenantId": "person-banka-30",
+      "contractId": "contract-banka-30",
+      "date": "2026-10-28",
+      "amount": 34280,
+      "description": "Gönd: BARAN EMİR YURT B 39 KİRA ÖDEMESİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-31-1",
+      "propertyId": "prop-banka-31",
+      "tenantId": "person-banka-31",
+      "contractId": "contract-banka-31",
+      "date": "2026-10-26",
+      "amount": 46280,
+      "description": "Gönd: SEDA GÜNER D BLOK D1 KASIM KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-32-1",
+      "propertyId": "prop-banka-32",
+      "tenantId": "person-banka-32",
+      "contractId": "contract-banka-32",
+      "date": "2026-10-26",
+      "amount": 30000,
+      "description": "Gönd: ADAM KHODR Kira C12 Sima Garden 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-33-1",
+      "propertyId": "prop-banka-33",
+      "tenantId": "person-banka-33",
+      "contractId": "contract-banka-33",
+      "date": "2026-10-26",
+      "amount": 44961.6,
+      "description": "Gönd: YASİN ŞENKARDEŞ Ekim ayı kira bedeli sima garden b12 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-34-1",
+      "propertyId": "prop-banka-34",
+      "tenantId": "person-banka-34",
+      "contractId": "contract-banka-34",
+      "date": "2026-10-23",
+      "amount": 46687,
+      "description": "Gönd: YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce Sima garden D/27 daire kirası 0205-Kuveyt Türk",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-35-1",
+      "propertyId": "prop-banka-35",
+      "tenantId": "person-banka-35",
+      "contractId": "contract-banka-35",
+      "date": "2026-10-22",
+      "amount": 48000,
+      "description": "Gönd: YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C blok daire 34 kira bedeli 0067-Yapı ve Kredi Bankası A.Ş",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-36-1",
+      "propertyId": "prop-banka-36",
+      "tenantId": "person-banka-36",
+      "contractId": "contract-banka-36",
+      "date": "2026-10-20",
+      "amount": 19000,
+      "description": "Gönd: ALİ ÇAKIR Sima garden sitesi b5 daire kirası 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-37-1",
+      "propertyId": "prop-banka-37",
+      "tenantId": "person-banka-37",
+      "contractId": "contract-banka-37",
+      "date": "2026-10-20",
+      "amount": 18000,
+      "description": "Gönd: ŞAHİN KURTOĞLU E 16 ŞAHİN KURTOĞLU EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-38-1",
+      "propertyId": "prop-banka-38",
+      "tenantId": "person-banka-38",
+      "contractId": "contract-banka-38",
+      "date": "2026-10-20",
+      "amount": 27000,
+      "description": "Gönd: SADIK ŞENOL Sadık Şenol C-50 kira senet 9/11 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-39-1",
+      "propertyId": "prop-banka-39",
+      "tenantId": "person-banka-39",
+      "contractId": "contract-banka-39",
+      "date": "2026-10-19",
+      "amount": 43640,
+      "description": "Gönd: BURCU SARUL Sima garden b 50 ekim ayı kira ödemesi ilker aksu/burcu sarul/ hakan sarul adına 0046-Akbank T.A.Ş. FA",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-40-1",
+      "propertyId": "prop-banka-40",
+      "tenantId": "person-banka-40",
+      "contractId": "contract-banka-40",
+      "date": "2026-10-18",
+      "amount": 47600,
+      "description": "Gönd: Gülseren Özkan Ekim kira e blok daire 52 kat 8 0157-Enpara Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-41-1",
+      "propertyId": "prop-banka-41",
+      "tenantId": "person-banka-41",
+      "contractId": "contract-banka-41",
+      "date": "2026-10-16",
+      "amount": 42000,
+      "description": "Gönd: NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN C54 KİRA 0012-HALK BANKASI",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-42-1",
+      "propertyId": "prop-banka-42",
+      "tenantId": "person-banka-42",
+      "contractId": "contract-banka-42",
+      "date": "2026-10-16",
+      "amount": 53000,
+      "description": "Gönd: EREN MANGIR EREN MANGİR SİMAGARDEN B18 SENET ÖDEMESİ 0015-T.VAKIFLAR BANKASI T.A.O.",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-43-1",
+      "propertyId": "prop-banka-43",
+      "tenantId": "person-banka-43",
+      "contractId": "contract-banka-43",
+      "date": "2026-10-15",
+      "amount": 49000,
+      "description": "Gönd: Mithat Akdemir Daire e 42 sima garden kira 0157-Enpara Bank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-44-1",
+      "propertyId": "prop-banka-44",
+      "tenantId": "person-banka-44",
+      "contractId": "contract-banka-44",
+      "date": "2026-10-15",
+      "amount": 19000,
+      "description": "Gönd: MURAT BAYRAK Sima Garden Sitesi D blok daire 3 Ekim kira bedeli 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-45-1",
+      "propertyId": "prop-banka-45",
+      "tenantId": "person-banka-45",
+      "contractId": "contract-banka-45",
+      "date": "2026-10-15",
+      "amount": 17000,
+      "description": "Gönd: İLAYDA İCLAL YÜCE Sima Garden Sitesi B16 Aylık Kira 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-46-1",
+      "propertyId": "prop-banka-46",
+      "tenantId": "person-banka-46",
+      "contractId": "contract-banka-46",
+      "date": "2026-10-15",
+      "amount": 55000,
+      "description": "Gönd: AHMET CEVDET ÖZBAHAR 15 ekim 2026 / 15 kasım 2026 sima garden b55 kira ücreti 0067-Yapı ve Kredi Bankası A.Ş. FAST",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-47-1",
+      "propertyId": "prop-banka-47",
+      "tenantId": "person-banka-47",
+      "contractId": "contract-banka-47",
+      "date": "2026-10-15",
+      "amount": 21000,
+      "description": "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-48-1",
+      "propertyId": "prop-banka-48",
+      "tenantId": "person-banka-48",
+      "contractId": "contract-banka-48",
+      "date": "2026-10-14",
+      "amount": 53000,
+      "description": "Gönd: İBRAHİM ŞİMŞEKLER SİMA A37 15EKI26 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-49-1",
+      "propertyId": "prop-banka-49",
+      "tenantId": "person-banka-49",
+      "contractId": "contract-banka-49",
+      "date": "2026-10-13",
+      "amount": 27000,
+      "description": "Gönd: MUSTAFA SÖNMEZ e32 kira 0134-Denizbank A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-50-1",
+      "propertyId": "prop-banka-50",
+      "tenantId": "person-banka-50",
+      "contractId": "contract-banka-50",
+      "date": "2026-10-13",
+      "amount": 33000,
+      "description": "Gönd: BERKAY KAFALI Sima garden A blok daire2 , 13 ekim -13 kasım kira bedelidir. 0067-Yapı ve Kredi Bankası A.Ş. FAST",
+      "source": "bank_statement_import"
+    },
+    {
+      "id": "pay-banka-51-1",
+      "propertyId": "prop-banka-51",
+      "tenantId": "person-banka-51",
+      "contractId": "contract-banka-51",
+      "date": "2026-10-11",
+      "amount": 44018,
+      "description": "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "source": "bank_statement_import"
+    }
+  ],
+  "unmatchedUnitPayments": [
+    {
+      "tarih": "2026-11-10",
+      "tutar": 252460.8,
+      "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ.",
+      "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-10",
+      "tutar": 44000,
+      "kisi": "İBRAHİM SAFA KAYAR KASIM",
+      "aciklama": "Gönd: İBRAHİM SAFA KAYAR KASIM AYI KİRA ÖDEMESİ SENET KARŞILIĞIDIR 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 30000,
+      "kisi": "MUAMMER ÖZTÜRK",
+      "aciklama": "MUAMMER ÖZTÜRK sima garden E blok D:1 kira ödemesi MUAMMER ÖZTÜRK Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 28800,
+      "kisi": "Gönd: MÜBERRA KIZILTAŞ KASIM 2026 KİRASI A BLOK DAİRE 14 0111-QNB Bank A.Ş. FAST işlemi",
+      "aciklama": "Gönd: MÜBERRA KIZILTAŞ KASIM 2026 KİRASI A BLOK DAİRE 14 0111-QNB Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 39945.84,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 20000,
+      "kisi": "Binnur Türk",
+      "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/27 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/27 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-08",
+      "tutar": 26000,
+      "kisi": "ZÜBEYDE TEKNECİ C",
+      "aciklama": "Gönd: ZÜBEYDE TEKNECİ C BLOK DAİRE 8 KASIM AYI KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-06",
+      "tutar": 40000,
+      "kisi": "Gönd: Pınar Ebiri 43 B DAİRE 9 0157-Enpara Bank A.Ş. FAST işlemi",
+      "aciklama": "Gönd: Pınar Ebiri 43 B DAİRE 9 0157-Enpara Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 100000,
+      "kisi": "MUHAMMED UYANIK",
+      "aciklama": "Gönd: MUHAMMED UYANIK Kira ödemesi senet karşılığı 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 29240,
+      "kisi": "Gönd: FATMA NUR ÖZKAN 05.11.2026-",
+      "aciklama": "Gönd: FATMA NUR ÖZKAN 05.11.2026- kira ödemesi 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 44018,
+      "kisi": "GÜRCAN MASYAN D",
+      "aciklama": "Gönd: GÜRCAN MASYAN D BLOK DAİRE 46 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-04",
+      "tutar": 35000,
+      "kisi": "Gönd: SALİM KINALI SALİM KINALI tarafından aktarılan 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "aciklama": "Gönd: SALİM KINALI SALİM KINALI tarafından aktarılan 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-04",
+      "tutar": 45352,
+      "kisi": "ASLI ZEYBEK",
+      "aciklama": "Gönd: ASLI ZEYBEK Kasım Ayı Kira Onur Zeybek 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-03",
+      "tutar": 28000,
+      "kisi": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ Ziraat Mobil H",
+      "aciklama": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ Ziraat Mobil H"
+    },
+    {
+      "tarih": "2026-11-02",
+      "tutar": 45000,
+      "kisi": "ADNAN BİBER",
+      "aciklama": "Gönd: ADNAN BİBER 0046-Akbank T.A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-30",
+      "tutar": 67000,
+      "kisi": "EBUBEKİR ÖZBÜLBÜL",
+      "aciklama": "Gönd: EBUBEKİR ÖZBÜLBÜL Ekim ayı kira, Depozito 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-27",
+      "tutar": 39700,
+      "kisi": "ev",
+      "aciklama": "ev kirası sanat karşılığı AFSANEH ALMASI Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-26",
+      "tutar": 37500,
+      "kisi": "Gönd: HACI AHMET ORAKCI B. 21 / 2026",
+      "aciklama": "Gönd: HACI AHMET ORAKCI B. 21 / 2026 kira. 0046-Akbank T.A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-26",
+      "tutar": 35000,
+      "kisi": "SELVER AKÇAN SİMA GARDEN D",
+      "aciklama": "Gönd: SELVER AKÇAN SİMA GARDEN D BLOK DAİRE 28 KİR BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-21",
+      "tutar": 30185,
+      "kisi": "PAKİZE AKGÜL EKİM KİRA",
+      "aciklama": "Gönd: PAKİZE AKGÜL EKİM KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-20",
+      "tutar": 52800,
+      "kisi": "Ekim 2026",
+      "aciklama": "Ekim 2026 Kira ve senet ödemesi ABDULLAH ÖNDER Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-19",
+      "tutar": 35000,
+      "kisi": "Fatura bedeli",
+      "aciklama": "Fatura bedeli kira İSKA AYAKKABI KUYUMCULUK İS-KA AYAKKABI KUYUMCULUK KON.GIDA PET.SAN.TİC.LTD.Ş Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-18",
+      "tutar": 40000,
+      "kisi": "MERVE ÇELİK",
+      "aciklama": "Gönd: MERVE ÇELİK Kira Bedeli 0111-QNB Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-16",
+      "tutar": 37500,
+      "kisi": "NAVID PAKNAMEH",
+      "aciklama": "Gönd: NAVID PAKNAMEH EKIM KIRASI 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-16",
+      "tutar": 35000,
+      "kisi": "RUKİYE DEMİRCİ KİRA ÖDEMESİ",
+      "aciklama": "Gönd: RUKİYE DEMİRCİ KİRA ÖDEMESİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-15",
+      "tutar": 47800,
+      "kisi": "EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ",
+      "aciklama": "Gönd: EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-10-15",
+      "tutar": 22300,
+      "kisi": "ÖMER BİLGİN",
+      "aciklama": "Gönd: ÖMER BİLGİN Ekim Ayı Kira Bedeli- Sima Garden Sitesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 35700,
+      "kisi": "SILA IŞIK",
+      "aciklama": "Gönd: SILA IŞIK 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 192000,
+      "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ.",
+      "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 45000,
+      "kisi": "OUMAROU DAO",
+      "aciklama": "Gönd: OUMAROU DAO EKIM AY KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 27000,
+      "kisi": "Gönd: MRN 34 İNŞAAT OTOMOTİV SANAYİ TİCAR SİMA GARDEN B BLOK DAİRE.13 EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş.",
+      "aciklama": "Gönd: MRN 34 İNŞAAT OTOMOTİV SANAYİ TİCAR SİMA GARDEN B BLOK DAİRE.13 EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş."
+    },
+    {
+      "tarih": "2026-10-11",
+      "tutar": 26796,
+      "kisi": "Binnur Türk",
+      "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+    }
+  ]
+}

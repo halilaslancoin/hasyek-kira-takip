@@ -1,0 +1,1123 @@
+{
+  "olusturulmaTarihi": "2026-11-28T20:01:23.130Z",
+  "toplamGirisHareketi": 92,
+  "acilanDaireHesapSayisi": 51,
+  "birimsizHareketSayisi": 37,
+  "daireHesaplari": [
+    {
+      "sira": 1,
+      "birim": "B Blok 42",
+      "kiracilar": [
+        "Gönd: Bülent Volkan Bağcı"
+      ],
+      "hareketSayisi": 2,
+      "toplamTutar": 96040,
+      "hareketler": [
+        {
+          "tarih": "2026-11-10",
+          "tutar": 48020,
+          "kisi": "Gönd: Bülent Volkan Bağcı",
+          "aciklama": "Gönd: Bülent Volkan Bağcı Kasım ayı kira bedeli b 42 0157-Enpara Bank A.Ş. FAST işlemi"
+        },
+        {
+          "tarih": "2026-10-12",
+          "tutar": 48020,
+          "kisi": "Gönd: Bülent Volkan Bağcı",
+          "aciklama": "Gönd: Bülent Volkan Bağcı Ekim ayı kira bedeli b 42 0157-Enpara Bank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 2,
+      "birim": "E Blok 50",
+      "kiracilar": [
+        "ABDURRAHMAN YILMAZ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 44800,
+      "hareketler": [
+        {
+          "tarih": "2026-11-09",
+          "tutar": 44800,
+          "kisi": "ABDURRAHMAN YILMAZ",
+          "aciklama": "Gönd: ABDURRAHMAN YILMAZ E 50 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 3,
+      "birim": "D Blok 22",
+      "kiracilar": [
+        "UMUT NALBANTOĞLU"
+      ],
+      "hareketSayisi": 4,
+      "toplamTutar": 104055.2,
+      "hareketler": [
+        {
+          "tarih": "2026-11-09",
+          "tutar": 4000,
+          "kisi": "UMUT NALBANTOĞLU",
+          "aciklama": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S."
+        },
+        {
+          "tarih": "2026-11-09",
+          "tutar": 48027.6,
+          "kisi": "UMUT NALBANTOĞLU",
+          "aciklama": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S."
+        },
+        {
+          "tarih": "2026-10-24",
+          "tutar": 4000,
+          "kisi": "UMUT NALBANTOĞLU",
+          "aciklama": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        },
+        {
+          "tarih": "2026-10-13",
+          "tutar": 48027.6,
+          "kisi": "UMUT NALBANTOĞLU",
+          "aciklama": "Gönd: UMUT NALBANTOĞLU Sima garden d blok daire 22 kira bedeli 0067-YAPI VE KREDI BANKASI A.S."
+        }
+      ]
+    },
+    {
+      "sira": 4,
+      "birim": "A Blok 44",
+      "kiracilar": [
+        "DUYGU SCHOENMAKERS A"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 43000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-09",
+          "tutar": 43000,
+          "kisi": "DUYGU SCHOENMAKERS A",
+          "aciklama": "Gönd: DUYGU SCHOENMAKERS A Blok Daire 44, KASIM2026 KİRA Ödemesi-43.000TL- 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 5,
+      "birim": "A Blok 3",
+      "kiracilar": [
+        "Ahmet Batuhan Baştekin"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 47200,
+      "hareketler": [
+        {
+          "tarih": "2026-11-07",
+          "tutar": 47200,
+          "kisi": "Ahmet Batuhan Baştekin",
+          "aciklama": "Gönd: Ahmet Batuhan Baştekin Kasım AYI KİRASI, SİMA GARDEN A3 0157-Enpara Bank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 6,
+      "birim": "C Blok 36",
+      "kiracilar": [
+        "SEDA BULDAN C"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 32000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-06",
+          "tutar": 32000,
+          "kisi": "SEDA BULDAN C",
+          "aciklama": "Gönd: SEDA BULDAN C blok daire 36 kira ödemesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 7,
+      "birim": "B Blok 11",
+      "kiracilar": [
+        "ZAFER EROĞLU"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 17000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-06",
+          "tutar": 17000,
+          "kisi": "ZAFER EROĞLU",
+          "aciklama": "Gönd: ZAFER EROĞLU B 11 sima garden kasım ayı kira ücretidir. 0125-Burgan Bank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 8,
+      "birim": "E Blok 27",
+      "kiracilar": [
+        "SİBEL"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 42000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-06",
+          "tutar": 42000,
+          "kisi": "SİBEL",
+          "aciklama": "Gönd: SİBEL AY Sima Garden E27 Arda Ay 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 9,
+      "birim": "A Blok 36",
+      "kiracilar": [
+        "MERVEGÜL GÖKÇİMEN A"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 30000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-05",
+          "tutar": 30000,
+          "kisi": "MERVEGÜL GÖKÇİMEN A",
+          "aciklama": "Gönd: MERVEGÜL GÖKÇİMEN A blok 36 kira bedeli 0046-Akbank T.A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 10,
+      "birim": "E Blok 43",
+      "kiracilar": [
+        "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 27000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-05",
+          "tutar": 27000,
+          "kisi": "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43",
+          "aciklama": "Gönd: KÜRŞAT AHISKALI Kürşat ahıskalı E blok daire 43 kira ödemesi 0046-Akbank T.A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 11,
+      "birim": "B Blok 52",
+      "kiracilar": [
+        "NİHAN MEMİŞ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 48800,
+      "hareketler": [
+        {
+          "tarih": "2026-11-05",
+          "tutar": 48800,
+          "kisi": "NİHAN MEMİŞ",
+          "aciklama": "Gönd: NİHAN MEMİŞ B52 Sima Garden Kasım Ayı Kira 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 12,
+      "birim": "D Blok 37",
+      "kiracilar": [
+        "CEM ÖZTÜRK"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 50100,
+      "hareketler": [
+        {
+          "tarih": "2026-11-04",
+          "tutar": 50100,
+          "kisi": "CEM ÖZTÜRK",
+          "aciklama": "Gönd: CEM ÖZTÜRK SIMA GARDEN D BLOK DAIRE 37 AYLIK KIRA BEDELI CEM OZTURK 0064-T.İŞ BANKASI A.S."
+        }
+      ]
+    },
+    {
+      "sira": 13,
+      "birim": "A Blok 34",
+      "kiracilar": [
+        "ZEHRA AKMAZ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 48600,
+      "hareketler": [
+        {
+          "tarih": "2026-11-04",
+          "tutar": 48600,
+          "kisi": "ZEHRA AKMAZ",
+          "aciklama": "ZEHRA AKMAZ Sima garden sitesi A34 Kasım 2026 kira ödemesi ZEHRA AKMAZ Ziraat Mobil Havale"
+        }
+      ]
+    },
+    {
+      "sira": 14,
+      "birim": "E Blok 54",
+      "kiracilar": [
+        "BORA UĞUR AĞAÇEKEN E"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 37000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-03",
+          "tutar": 37000,
+          "kisi": "BORA UĞUR AĞAÇEKEN E",
+          "aciklama": "Gönd: BORA UĞUR AĞAÇEKEN E Blok D.54 Kasım ayı kira bedeli 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 15,
+      "birim": "B Blok 7",
+      "kiracilar": [
+        "NİLÜFER DURMAZ SİMA GARDEN SİTESİ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 34000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 34000,
+          "kisi": "NİLÜFER DURMAZ SİMA GARDEN SİTESİ",
+          "aciklama": "Gönd: NİLÜFER DURMAZ SİMA GARDEN SİTESİ B7 KASIM 2026 EV KİRASI ÖDENDİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 16,
+      "birim": "D Blok 7",
+      "kiracilar": [
+        "ZEYNEP ONUR"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 50000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 50000,
+          "kisi": "ZEYNEP ONUR",
+          "aciklama": "Gönd: ZEYNEP ONUR Sima Garden D7 kasım ayı kira bedeli Gönderen: ZEYNEP ONUR, Alıcı: HAS YEK YAPI İNŞAAT TİCARET A.Ş., G"
+        }
+      ]
+    },
+    {
+      "sira": 17,
+      "birim": "D Blok 33",
+      "kiracilar": [
+        "SUAT NOHUTÇU"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 36900,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 36900,
+          "kisi": "SUAT NOHUTÇU",
+          "aciklama": "Gönd: SUAT NOHUTÇU sima garden sitesi Kasım 2026 kira ücreti/Suat Nohutçu D Blok Daire 33 0064-Türkiye İş Bankası A.Ş. F"
+        }
+      ]
+    },
+    {
+      "sira": 18,
+      "birim": "D Blok 30",
+      "kiracilar": [
+        "SUAT NOHUTÇU"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 35500,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 35500,
+          "kisi": "SUAT NOHUTÇU",
+          "aciklama": "Gönd: SUAT NOHUTÇU sima garden sitesi Kasım 2026 kira ücreti/Veysel Nohutçu D Blok Daire 30 0064-Türkiye İş Bankası A.Ş."
+        }
+      ]
+    },
+    {
+      "sira": 19,
+      "birim": "D Blok 8",
+      "kiracilar": [
+        "DAVENDRA NAIDOO KİRA D"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 33000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 33000,
+          "kisi": "DAVENDRA NAIDOO KİRA D",
+          "aciklama": "Gönd: DAVENDRA NAIDOO KİRA D BLOK NO 8 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 20,
+      "birim": "C Blok 53",
+      "kiracilar": [
+        "KIVANÇ ER"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 44000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-02",
+          "tutar": 44000,
+          "kisi": "KIVANÇ ER",
+          "aciklama": "Gönd: KIVANÇ ER Sima Garden C Blok Daire 53 ün kasım ayı kira ücretidir. 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 21,
+      "birim": "Küçük Dükkan",
+      "kiracilar": [
+        "MURAT UYANIK"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 100000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-01",
+          "tutar": 100000,
+          "kisi": "MURAT UYANIK",
+          "aciklama": "Gönd: MURAT UYANIK kasım kira küçük dükkan 0134-Denizbank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 22,
+      "birim": "C Blok 13",
+      "kiracilar": [
+        "SERGEN DİLBAZ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 46630,
+      "hareketler": [
+        {
+          "tarih": "2026-11-01",
+          "tutar": 46630,
+          "kisi": "SERGEN DİLBAZ",
+          "aciklama": "Gönd: SERGEN DİLBAZ Sima garden sitesi c blok daire 13 kira ödemesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 23,
+      "birim": "D Blok 9",
+      "kiracilar": [
+        "UĞUR DÜLGER"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 36000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-01",
+          "tutar": 36000,
+          "kisi": "UĞUR DÜLGER",
+          "aciklama": "Gönd: UĞUR DÜLGER Sima Garden D blok Daire 9 Kasım 2026 Kira ve Senet Ücreti 0067-Yapı ve Kredi Bankası A.Ş. FAST işlem"
+        }
+      ]
+    },
+    {
+      "sira": 24,
+      "birim": "B Blok 51",
+      "kiracilar": [
+        "MELİH AĞDAĞ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 35000,
+      "hareketler": [
+        {
+          "tarih": "2026-11-01",
+          "tutar": 35000,
+          "kisi": "MELİH AĞDAĞ",
+          "aciklama": "Gönd: MELİH AĞDAĞ Kira ödemesi B 51 Sima garden 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 25,
+      "birim": "B Blok 32",
+      "kiracilar": [
+        "MOHAMMAD HOSSEIN IPAKCHI KASIM"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 35650,
+      "hareketler": [
+        {
+          "tarih": "2026-10-31",
+          "tutar": 35650,
+          "kisi": "MOHAMMAD HOSSEIN IPAKCHI KASIM",
+          "aciklama": "Gönd: MOHAMMAD HOSSEIN IPAKCHI KASIM AYI KİRA BEDELİ - B32 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 26,
+      "birim": "D Blok 32",
+      "kiracilar": [
+        "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 59000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-31",
+          "tutar": 59000,
+          "kisi": "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi",
+          "aciklama": "Gönd: ERTUĞRUL ARSLAN KASIM 2026 KİRA BEDELİ SİMA GARDEN D BLOK NO 32 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 27,
+      "birim": "A Blok 6",
+      "kiracilar": [
+        "HASAN HAMDAN"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 56670,
+      "hareketler": [
+        {
+          "tarih": "2026-10-31",
+          "tutar": 56670,
+          "kisi": "HASAN HAMDAN",
+          "aciklama": "Gönd: HASAN HAMDAN Kira ödemesi Sima Garden A blok Daire 6 (Hasan Hamdan) 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 28,
+      "birim": "E Blok 47",
+      "kiracilar": [
+        "HÜSEYİN ŞEVKİ SIDAL"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 49000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-30",
+          "tutar": 49000,
+          "kisi": "HÜSEYİN ŞEVKİ SIDAL",
+          "aciklama": "Gönd: HÜSEYİN ŞEVKİ SIDAL sima garden E blok daire 47 kasım ayı Senet karşılığı kira ödemesi 0203-Albaraka Türk Katılım"
+        }
+      ]
+    },
+    {
+      "sira": 29,
+      "birim": "E Blok 41",
+      "kiracilar": [
+        "AIDA NOURBAKHSH"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 21000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-30",
+          "tutar": 21000,
+          "kisi": "AIDA NOURBAKHSH",
+          "aciklama": "Gönd: AIDA NOURBAKHSH Ay kirası - E41 - Sima Garden - Aida Nourbakhsh ve Mohammadreza Jafaritajarogh 0046-Akbank T.A.Ş."
+        }
+      ]
+    },
+    {
+      "sira": 30,
+      "birim": "B Blok 39",
+      "kiracilar": [
+        "BARAN EMİR YURT"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 34280,
+      "hareketler": [
+        {
+          "tarih": "2026-10-28",
+          "tutar": 34280,
+          "kisi": "BARAN EMİR YURT",
+          "aciklama": "Gönd: BARAN EMİR YURT B 39 KİRA ÖDEMESİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 31,
+      "birim": "D Blok 1",
+      "kiracilar": [
+        "SEDA GÜNER D"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 46280,
+      "hareketler": [
+        {
+          "tarih": "2026-10-26",
+          "tutar": 46280,
+          "kisi": "SEDA GÜNER D",
+          "aciklama": "Gönd: SEDA GÜNER D BLOK D1 KASIM KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 32,
+      "birim": "C Blok 12",
+      "kiracilar": [
+        "ADAM KHODR"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 30000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-26",
+          "tutar": 30000,
+          "kisi": "ADAM KHODR",
+          "aciklama": "Gönd: ADAM KHODR Kira C12 Sima Garden 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 33,
+      "birim": "B Blok 12",
+      "kiracilar": [
+        "YASİN ŞENKARDEŞ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 44961.6,
+      "hareketler": [
+        {
+          "tarih": "2026-10-26",
+          "tutar": 44961.6,
+          "kisi": "YASİN ŞENKARDEŞ",
+          "aciklama": "Gönd: YASİN ŞENKARDEŞ Ekim ayı kira bedeli sima garden b12 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 34,
+      "birim": "D Blok 27",
+      "kiracilar": [
+        "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 46687,
+      "hareketler": [
+        {
+          "tarih": "2026-10-23",
+          "tutar": 46687,
+          "kisi": "YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce",
+          "aciklama": "Gönd: YÜCE ZÜCCACİYE PAZARLAMA SANAYİ TİCARET LİMİTED ŞİRKETİ İhsan Yüce Sima garden D/27 daire kirası 0205-Kuveyt Türk"
+        }
+      ]
+    },
+    {
+      "sira": 35,
+      "birim": "C Blok 34",
+      "kiracilar": [
+        "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 48000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-22",
+          "tutar": 48000,
+          "kisi": "YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C",
+          "aciklama": "Gönd: YAVÇIN İNŞAAT TAAHHÜT SANAYİ VE TİCARET LİMİTED ŞİRKETİ C blok daire 34 kira bedeli 0067-Yapı ve Kredi Bankası A.Ş"
+        }
+      ]
+    },
+    {
+      "sira": 36,
+      "birim": "B Blok 5",
+      "kiracilar": [
+        "ALİ ÇAKIR"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 19000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-20",
+          "tutar": 19000,
+          "kisi": "ALİ ÇAKIR",
+          "aciklama": "Gönd: ALİ ÇAKIR Sima garden sitesi b5 daire kirası 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 37,
+      "birim": "E Blok 16",
+      "kiracilar": [
+        "ŞAHİN KURTOĞLU"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 18000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-20",
+          "tutar": 18000,
+          "kisi": "ŞAHİN KURTOĞLU",
+          "aciklama": "Gönd: ŞAHİN KURTOĞLU E 16 ŞAHİN KURTOĞLU EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 38,
+      "birim": "C Blok 50",
+      "kiracilar": [
+        "Gönd: SADIK ŞENOL Sadık Şenol C-50"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 27000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-20",
+          "tutar": 27000,
+          "kisi": "Gönd: SADIK ŞENOL Sadık Şenol C-50",
+          "aciklama": "Gönd: SADIK ŞENOL Sadık Şenol C-50 kira senet 9/11 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 39,
+      "birim": "B Blok 50",
+      "kiracilar": [
+        "BURCU SARUL"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 43640,
+      "hareketler": [
+        {
+          "tarih": "2026-10-19",
+          "tutar": 43640,
+          "kisi": "BURCU SARUL",
+          "aciklama": "Gönd: BURCU SARUL Sima garden b 50 ekim ayı kira ödemesi ilker aksu/burcu sarul/ hakan sarul adına 0046-Akbank T.A.Ş. FA"
+        }
+      ]
+    },
+    {
+      "sira": 40,
+      "birim": "E Blok 52",
+      "kiracilar": [
+        "Gülseren Özkan"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 47600,
+      "hareketler": [
+        {
+          "tarih": "2026-10-18",
+          "tutar": 47600,
+          "kisi": "Gülseren Özkan",
+          "aciklama": "Gönd: Gülseren Özkan Ekim kira e blok daire 52 kat 8 0157-Enpara Bank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 41,
+      "birim": "C Blok 54",
+      "kiracilar": [
+        "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 42000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-16",
+          "tutar": 42000,
+          "kisi": "NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN",
+          "aciklama": "Gönd: NEWDAYS GIDA İNŞAAT SANAYİ VE TİCARET LİMİTED ŞİRK SİMA GARDEN C54 KİRA 0012-HALK BANKASI"
+        }
+      ]
+    },
+    {
+      "sira": 42,
+      "birim": "B Blok 18",
+      "kiracilar": [
+        "EREN MANGIR EREN MANGİR SİMAGARDEN"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 53000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-16",
+          "tutar": 53000,
+          "kisi": "EREN MANGIR EREN MANGİR SİMAGARDEN",
+          "aciklama": "Gönd: EREN MANGIR EREN MANGİR SİMAGARDEN B18 SENET ÖDEMESİ 0015-T.VAKIFLAR BANKASI T.A.O."
+        }
+      ]
+    },
+    {
+      "sira": 43,
+      "birim": "E Blok 42",
+      "kiracilar": [
+        "Mithat Akdemir"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 49000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-15",
+          "tutar": 49000,
+          "kisi": "Mithat Akdemir",
+          "aciklama": "Gönd: Mithat Akdemir Daire e 42 sima garden kira 0157-Enpara Bank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 44,
+      "birim": "D Blok 3",
+      "kiracilar": [
+        "MURAT BAYRAK"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 19000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-15",
+          "tutar": 19000,
+          "kisi": "MURAT BAYRAK",
+          "aciklama": "Gönd: MURAT BAYRAK Sima Garden Sitesi D blok daire 3 Ekim kira bedeli 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 45,
+      "birim": "B Blok 16",
+      "kiracilar": [
+        "İLAYDA İCLAL YÜCE"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 17000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-15",
+          "tutar": 17000,
+          "kisi": "İLAYDA İCLAL YÜCE",
+          "aciklama": "Gönd: İLAYDA İCLAL YÜCE Sima Garden Sitesi B16 Aylık Kira 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 46,
+      "birim": "B Blok 55",
+      "kiracilar": [
+        "Gönd: AHMET CEVDET ÖZBAHAR 15"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 55000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-15",
+          "tutar": 55000,
+          "kisi": "Gönd: AHMET CEVDET ÖZBAHAR 15",
+          "aciklama": "Gönd: AHMET CEVDET ÖZBAHAR 15 ekim 2026 / 15 kasım 2026 sima garden b55 kira ücreti 0067-Yapı ve Kredi Bankası A.Ş. FAST"
+        }
+      ]
+    },
+    {
+      "sira": 47,
+      "birim": "B Blok 17",
+      "kiracilar": [
+        "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 21000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-15",
+          "tutar": 21000,
+          "kisi": "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale",
+          "aciklama": "BEDİRHAN ÖMER AKSOY EKİM 2026 KİRA BEDELİ SİMA GARDEN B Blok No:17 BEDİRHAN ÖMER AKSOY Ziraat Mobil Havale"
+        }
+      ]
+    },
+    {
+      "sira": 48,
+      "birim": "A Blok 37",
+      "kiracilar": [
+        "İBRAHİM ŞİMŞEKLER SİMA"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 53000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-14",
+          "tutar": 53000,
+          "kisi": "İBRAHİM ŞİMŞEKLER SİMA",
+          "aciklama": "Gönd: İBRAHİM ŞİMŞEKLER SİMA A37 15EKI26 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 49,
+      "birim": "E Blok 32",
+      "kiracilar": [
+        "MUSTAFA SÖNMEZ"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 27000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-13",
+          "tutar": 27000,
+          "kisi": "MUSTAFA SÖNMEZ",
+          "aciklama": "Gönd: MUSTAFA SÖNMEZ e32 kira 0134-Denizbank A.Ş. FAST işlemi"
+        }
+      ]
+    },
+    {
+      "sira": 50,
+      "birim": "A Blok 2",
+      "kiracilar": [
+        "BERKAY KAFALI"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 33000,
+      "hareketler": [
+        {
+          "tarih": "2026-10-13",
+          "tutar": 33000,
+          "kisi": "BERKAY KAFALI",
+          "aciklama": "Gönd: BERKAY KAFALI Sima garden A blok daire2 , 13 ekim -13 kasım kira bedelidir. 0067-Yapı ve Kredi Bankası A.Ş. FAST"
+        }
+      ]
+    },
+    {
+      "sira": 51,
+      "birim": "A Blok 46",
+      "kiracilar": [
+        "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+      ],
+      "hareketSayisi": 1,
+      "toplamTutar": 44018,
+      "hareketler": [
+        {
+          "tarih": "2026-10-11",
+          "tutar": 44018,
+          "kisi": "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+          "aciklama": "Gönd: OKTAY KARAKUŞ A-46 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+        }
+      ]
+    }
+  ],
+  "birimsizHareketler": [
+    {
+      "tarih": "2026-11-10",
+      "tutar": 252460.8,
+      "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ.",
+      "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME KASIM KİRA BEDELİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-10",
+      "tutar": 44000,
+      "kisi": "İBRAHİM SAFA KAYAR KASIM",
+      "aciklama": "Gönd: İBRAHİM SAFA KAYAR KASIM AYI KİRA ÖDEMESİ SENET KARŞILIĞIDIR 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 30000,
+      "kisi": "MUAMMER ÖZTÜRK",
+      "aciklama": "MUAMMER ÖZTÜRK sima garden E blok D:1 kira ödemesi MUAMMER ÖZTÜRK Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 28800,
+      "kisi": "Gönd: MÜBERRA KIZILTAŞ KASIM 2026 KİRASI A BLOK DAİRE 14 0111-QNB Bank A.Ş. FAST işlemi",
+      "aciklama": "Gönd: MÜBERRA KIZILTAŞ KASIM 2026 KİRASI A BLOK DAİRE 14 0111-QNB Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 39945.84,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 20000,
+      "kisi": "Binnur Türk",
+      "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/27 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/27 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-09",
+      "tutar": 100000,
+      "kisi": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S.",
+      "aciklama": "Gönd: YENİ MAĞAZACILIK ANONİM ŞİRKETİ J531 SİMA GARDEN MĞ. 3032945 KİRA 11/26 0203-ALBARAKA TURK KATILIM BANKASI A.S."
+    },
+    {
+      "tarih": "2026-11-08",
+      "tutar": 26000,
+      "kisi": "ZÜBEYDE TEKNECİ C",
+      "aciklama": "Gönd: ZÜBEYDE TEKNECİ C BLOK DAİRE 8 KASIM AYI KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-06",
+      "tutar": 40000,
+      "kisi": "Gönd: Pınar Ebiri 43 B DAİRE 9 0157-Enpara Bank A.Ş. FAST işlemi",
+      "aciklama": "Gönd: Pınar Ebiri 43 B DAİRE 9 0157-Enpara Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 100000,
+      "kisi": "MUHAMMED UYANIK",
+      "aciklama": "Gönd: MUHAMMED UYANIK Kira ödemesi senet karşılığı 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 29240,
+      "kisi": "Gönd: FATMA NUR ÖZKAN 05.11.2026-",
+      "aciklama": "Gönd: FATMA NUR ÖZKAN 05.11.2026- kira ödemesi 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-05",
+      "tutar": 44018,
+      "kisi": "GÜRCAN MASYAN D",
+      "aciklama": "Gönd: GÜRCAN MASYAN D BLOK DAİRE 46 KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-04",
+      "tutar": 35000,
+      "kisi": "Gönd: SALİM KINALI SALİM KINALI tarafından aktarılan 0064-Türkiye İş Bankası A.Ş. FAST işlemi",
+      "aciklama": "Gönd: SALİM KINALI SALİM KINALI tarafından aktarılan 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-04",
+      "tutar": 45352,
+      "kisi": "ASLI ZEYBEK",
+      "aciklama": "Gönd: ASLI ZEYBEK Kasım Ayı Kira Onur Zeybek 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-11-03",
+      "tutar": 28000,
+      "kisi": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ Ziraat Mobil H",
+      "aciklama": "MARMARALÜKS TARIM ÜRÜNLERİ VE MARMARALÜKS TARIM ÜRÜNLERİ VE HAYVANCILIK SANAYİ TİCARET LİMİTED ŞİRKETİ Ziraat Mobil H"
+    },
+    {
+      "tarih": "2026-11-02",
+      "tutar": 45000,
+      "kisi": "ADNAN BİBER",
+      "aciklama": "Gönd: ADNAN BİBER 0046-Akbank T.A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-30",
+      "tutar": 67000,
+      "kisi": "EBUBEKİR ÖZBÜLBÜL",
+      "aciklama": "Gönd: EBUBEKİR ÖZBÜLBÜL Ekim ayı kira, Depozito 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-27",
+      "tutar": 39700,
+      "kisi": "ev",
+      "aciklama": "ev kirası sanat karşılığı AFSANEH ALMASI Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-26",
+      "tutar": 37500,
+      "kisi": "Gönd: HACI AHMET ORAKCI B. 21 / 2026",
+      "aciklama": "Gönd: HACI AHMET ORAKCI B. 21 / 2026 kira. 0046-Akbank T.A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-26",
+      "tutar": 35000,
+      "kisi": "SELVER AKÇAN SİMA GARDEN D",
+      "aciklama": "Gönd: SELVER AKÇAN SİMA GARDEN D BLOK DAİRE 28 KİR BEDELİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-21",
+      "tutar": 30185,
+      "kisi": "PAKİZE AKGÜL EKİM KİRA",
+      "aciklama": "Gönd: PAKİZE AKGÜL EKİM KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-20",
+      "tutar": 52800,
+      "kisi": "Ekim 2026",
+      "aciklama": "Ekim 2026 Kira ve senet ödemesi ABDULLAH ÖNDER Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-19",
+      "tutar": 35000,
+      "kisi": "Fatura bedeli",
+      "aciklama": "Fatura bedeli kira İSKA AYAKKABI KUYUMCULUK İS-KA AYAKKABI KUYUMCULUK KON.GIDA PET.SAN.TİC.LTD.Ş Ziraat Mobil Havale"
+    },
+    {
+      "tarih": "2026-10-18",
+      "tutar": 40000,
+      "kisi": "MERVE ÇELİK",
+      "aciklama": "Gönd: MERVE ÇELİK Kira Bedeli 0111-QNB Bank A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-16",
+      "tutar": 37500,
+      "kisi": "NAVID PAKNAMEH",
+      "aciklama": "Gönd: NAVID PAKNAMEH EKIM KIRASI 0064-Türkiye İş Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-16",
+      "tutar": 35000,
+      "kisi": "RUKİYE DEMİRCİ KİRA ÖDEMESİ",
+      "aciklama": "Gönd: RUKİYE DEMİRCİ KİRA ÖDEMESİ 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-15",
+      "tutar": 47800,
+      "kisi": "EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ",
+      "aciklama": "Gönd: EKREM BAKKALOĞLU EKREM BAKKALOĞLU KİRA BEDELİ ÖDEMESİ 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-10-15",
+      "tutar": 22300,
+      "kisi": "ÖMER BİLGİN",
+      "aciklama": "Gönd: ÖMER BİLGİN Ekim Ayı Kira Bedeli- Sima Garden Sitesi 0067-Yapı ve Kredi Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 35700,
+      "kisi": "SILA IŞIK",
+      "aciklama": "Gönd: SILA IŞIK 0205-Kuveyt Türk Katılım Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 192000,
+      "kisi": "BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ.",
+      "aciklama": "Gönd: BİM AŞ/ORHANLI/SGK-ÖDEME EKİM KİRA ÖDEMESİ - ORHANLI BİM AŞ. 0064-T.İŞ BANKASI A.S."
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 45000,
+      "kisi": "OUMAROU DAO",
+      "aciklama": "Gönd: OUMAROU DAO EKIM AY KİRA 0062-Türkiye Garanti Bankası A.Ş. FAST işlemi"
+    },
+    {
+      "tarih": "2026-10-12",
+      "tutar": 27000,
+      "kisi": "Gönd: MRN 34 İNŞAAT OTOMOTİV SANAYİ TİCAR SİMA GARDEN B BLOK DAİRE.13 EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş.",
+      "aciklama": "Gönd: MRN 34 İNŞAAT OTOMOTİV SANAYİ TİCAR SİMA GARDEN B BLOK DAİRE.13 EKİM KİRA BEDELİ 0062-Türkiye Garanti Bankası A.Ş."
+    },
+    {
+      "tarih": "2026-10-11",
+      "tutar": 26796,
+      "kisi": "Binnur Türk",
+      "aciklama": "Gönd: Binnur Türk 0209-Ziraat Katılım Bankası A.Ş. FAST işlemi"
+    }
+  ]
+}
