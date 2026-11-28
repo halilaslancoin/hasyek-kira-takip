@@ -1731,7 +1731,6 @@ export default function App() {
     }
     setSelectedPropertyId(null);
   };
-<<<<<<< HEAD
 
   // Taksiti ödendi işaretler: ödenen tutar, ödeme tarihi ve bağlı senet güncellenir.
   // Kalan borç ayrı tutulmaz; taksitlerden hesaplandığı için kendiliğinden düşer.
@@ -1756,15 +1755,11 @@ export default function App() {
       );
     }
   };
-  const savePerson = (p) =>
-    persist(STORAGE_KEYS.people, upsert(people, p), setPeople);
-=======
   const savePerson = (p) => {
     const sonraki = upsert(peopleRef.current, p);
     peopleRef.current = sonraki;
     persist(STORAGE_KEYS.people, sonraki, setPeople);
   };
->>>>>>> 6c7e83f (uptodatenow)
 
   // Kiracının kendi hesabından göreceği veri paketi: aktif sözleşme + o
   // sözleşmeye bağlı ödemeler. Hem elle hem otomatik yayında aynı kaynak.
