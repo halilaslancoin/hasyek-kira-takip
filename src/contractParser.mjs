@@ -318,7 +318,7 @@ export const bulunanEtiketler = (metin) => {
 
 // "C BLOK- DAİRE 27" -> { blokDaire: "C Blok 27", daireNo: "27" }
 // Taşınmaz numarası olarak blok+daire kullanılır; yoksa ilk sayı alınır.
-const blokDaireCoz = (s) => {
+export const blokDaireCoz = (s) => {
   // "BLOK" taramada "DRLOK" gibi okunabildiği için tek harf toleranslı.
   const m = String(s || "").match(/([a-z])\s*[bdr]?\s*lok[^\d]{0,24}?(\d{1,4})/i);
   if (m) return { blokDaire: `${m[1].toUpperCase()} Blok ${m[2]}`, daireNo: m[2] };
