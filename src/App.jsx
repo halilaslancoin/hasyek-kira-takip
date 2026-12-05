@@ -889,6 +889,8 @@ export default function App() {
   const [seçiliKiracı, setSeçiliKiracı] = useState(null);
   const [paymentFilterTab, setPaymentFilterTab] = useState("Tümü");
   const [notifOpen, setNotifOpen] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [aiQuery, setAiQuery] = useState("");
@@ -8283,17 +8285,24 @@ export default function App() {
 
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
-      <div className="hy-sidebar hidden md:flex">
-        <div className="hy-sidebar-brand">
+      <div className="hy-sidebar md:block transition-all duration-300 ease-in-out w-64 {sidebarCollapsed && 'w-20'} fixed inset-y-0 left-0 z-50 {mobileSidebarOpen && '-translate-x-full'} {!mobileSidebarOpen && 'translate-x-0'}">
+        <div className="hy-sidebar-brand flex items-center justify-between">
           <img
             src="/img_9421.png"
             alt="HasYek Insaat Logo"
             style={{
-              width: 180,
+              width: sidebarCollapsed ? 32 : 180,
               height: "auto",
               objectFit: "contain"
             }}
           />
+          <button
+            className="py-1 px-2 text-xs font-medium text-gray-500 rounded hover:bg-gray-100 {sidebarCollapsed ? 'hidden md:block' : 'md:hidden'}"
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            aria-label="Sidebar'ı kapa/aç"
+          >
+            {sidebarCollapsed ? 'Genişle' : 'Küçült'}
+          </button>
         </div>
         <nav className="hy-nav">
           {NAV.map((n) => {
@@ -8303,15 +8312,37 @@ export default function App() {
               <button
                 key={n.id}
                 className={"hy-nav-item" + (active ? " active" : "")}
-                onClick={() => goTab(n.id)}
+                onClick={() => {
+                  goTab(n.id);
+                  setMobileSidebarOpen(false);
+                }}
               >
-                <Icon size={18} />
-                <span>{n.label}</span>
+                {sidebarCollapsed ? (
+                  <Icon size={18} />
+                ) : (
+                  <>
+                    <Icon size={18} />
+                    <span>{n.label}</span>
+                  </>
+                )}
               </button>
             );
           })}
         </nav>
       </div>
+<div className="md:hidden">
+      <button
+        className="py-2 px-3 text-sm font-medium text-gray-700 rounded hover:bg-gray-100"
+        onClick={() => setMobileSidebarOpen(true)}
+        aria-label="Menü"
+      >
+        <MenuIcon size={20} />
+        <span className="hidden md:inline">Menü</span>
+      </button>
+    </div>
+<div className="fixed inset-0 bg-black/40 z-40 hidden {mobileSidebarOpen && 'block'} transition-opacity duration-300"
+      onClick={() => setMobileSidebarOpen(false)}
+    ></div>
 
       <header className="hy-topbar">
         <div className="flex items-center justify-between">
@@ -8335,7 +8366,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="hy-main pb-24 md:pl-64">
+      <main className="hy-main pb-24 md:pl-64 flex-1 min-w-0 w-full transition-all duration-300 ease-in-out">
         {depolamaUyari && (
           <div
             style={{
