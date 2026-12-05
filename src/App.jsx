@@ -8283,7 +8283,7 @@ export default function App() {
 
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
-      <div className="hy-sidebar">
+      <div className="hy-sidebar hidden md:flex">
         <div className="hy-sidebar-brand">
           <img
             src="/img_9421.png"
@@ -8313,7 +8313,29 @@ export default function App() {
         </nav>
       </div>
 
-      <main className="hy-main">
+      <header className="hy-topbar">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <img
+              src="/img_9421.png"
+              alt="HasYek Insaat Logo"
+              style={{
+                width: 32,
+                height: "auto",
+                objectFit: "contain"
+              }}
+            />
+            <span className="text-xl font-bold text-primary">HasYek</span>
+          </div>
+          <div className="hidden md:block">
+            <button className="hy-btn text-sm" onClick={() => setTab("ozet")}>
+              AI Asistan
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="hy-main pb-24 md:pl-64">
         {depolamaUyari && (
           <div
             style={{
