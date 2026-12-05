@@ -1,0 +1,965 @@
+[
+  {
+    "id": "SIMA-A-1",
+    "block": "A",
+    "unit_no": 1,
+    "unit_code": "A Blok 1",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-2",
+    "block": "A",
+    "unit_no": 2,
+    "unit_code": "A Blok 2",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-3",
+    "block": "A",
+    "unit_no": 3,
+    "unit_code": "A Blok 3",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-A-4",
+    "block": "A",
+    "unit_no": 4,
+    "unit_code": "A Blok 4",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-A-5",
+    "block": "A",
+    "unit_no": 5,
+    "unit_code": "A Blok 5",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-A-8",
+    "block": "A",
+    "unit_no": 8,
+    "unit_code": "A Blok 8",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-10",
+    "block": "A",
+    "unit_no": 10,
+    "unit_code": "A Blok 10",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-12",
+    "block": "A",
+    "unit_no": 12,
+    "unit_code": "A Blok 12",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-14",
+    "block": "A",
+    "unit_no": 14,
+    "unit_code": "A Blok 14",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-A-28",
+    "block": "A",
+    "unit_no": 28,
+    "unit_code": "A Blok 28",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-34",
+    "block": "A",
+    "unit_no": 34,
+    "unit_code": "A Blok 34",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-A-36",
+    "block": "A",
+    "unit_no": 36,
+    "unit_code": "A Blok 36",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-37",
+    "block": "A",
+    "unit_no": 37,
+    "unit_code": "A Blok 37",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-39",
+    "block": "A",
+    "unit_no": 39,
+    "unit_code": "A Blok 39",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-42",
+    "block": "A",
+    "unit_no": 42,
+    "unit_code": "A Blok 42",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-44",
+    "block": "A",
+    "unit_no": 44,
+    "unit_code": "A Blok 44",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-45",
+    "block": "A",
+    "unit_no": 45,
+    "unit_code": "A Blok 45",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-46",
+    "block": "A",
+    "unit_no": 46,
+    "unit_code": "A Blok 46",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-A-47",
+    "block": "A",
+    "unit_no": 47,
+    "unit_code": "A Blok 47",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-1",
+    "block": "B",
+    "unit_no": 1,
+    "unit_code": "B Blok 1",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-3",
+    "block": "B",
+    "unit_no": 3,
+    "unit_code": "B Blok 3",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-B-5",
+    "block": "B",
+    "unit_no": 5,
+    "unit_code": "B Blok 5",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-6",
+    "block": "B",
+    "unit_no": 6,
+    "unit_code": "B Blok 6",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-B-7",
+    "block": "B",
+    "unit_no": 7,
+    "unit_code": "B Blok 7",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-B-9",
+    "block": "B",
+    "unit_no": 9,
+    "unit_code": "B Blok 9",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-11",
+    "block": "B",
+    "unit_no": 11,
+    "unit_code": "B Blok 11",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-12",
+    "block": "B",
+    "unit_no": 12,
+    "unit_code": "B Blok 12",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-13",
+    "block": "B",
+    "unit_no": 13,
+    "unit_code": "B Blok 13",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-15",
+    "block": "B",
+    "unit_no": 15,
+    "unit_code": "B Blok 15",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-17",
+    "block": "B",
+    "unit_no": 17,
+    "unit_code": "B Blok 17",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-18",
+    "block": "B",
+    "unit_no": 18,
+    "unit_code": "B Blok 18",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-21",
+    "block": "B",
+    "unit_no": 21,
+    "unit_code": "B Blok 21",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-22",
+    "block": "B",
+    "unit_no": 22,
+    "unit_code": "B Blok 22",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-B-25",
+    "block": "B",
+    "unit_no": 25,
+    "unit_code": "B Blok 25",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-B-32",
+    "block": "B",
+    "unit_no": 32,
+    "unit_code": "B Blok 32",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-39",
+    "block": "B",
+    "unit_no": 39,
+    "unit_code": "B Blok 39",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-42",
+    "block": "B",
+    "unit_no": 42,
+    "unit_code": "B Blok 42",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-47",
+    "block": "B",
+    "unit_no": 47,
+    "unit_code": "B Blok 47",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-49",
+    "block": "B",
+    "unit_no": 49,
+    "unit_code": "B Blok 49",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-50",
+    "block": "B",
+    "unit_no": 50,
+    "unit_code": "B Blok 50",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-51",
+    "block": "B",
+    "unit_no": 51,
+    "unit_code": "B Blok 51",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-52",
+    "block": "B",
+    "unit_no": 52,
+    "unit_code": "B Blok 52",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-B-55",
+    "block": "B",
+    "unit_no": 55,
+    "unit_code": "B Blok 55",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-1",
+    "block": "C",
+    "unit_no": 1,
+    "unit_code": "C Blok 1",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-4",
+    "block": "C",
+    "unit_no": 4,
+    "unit_code": "C Blok 4",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-C-5",
+    "block": "C",
+    "unit_no": 5,
+    "unit_code": "C Blok 5",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-8",
+    "block": "C",
+    "unit_no": 8,
+    "unit_code": "C Blok 8",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-10",
+    "block": "C",
+    "unit_no": 10,
+    "unit_code": "C Blok 10",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-12",
+    "block": "C",
+    "unit_no": 12,
+    "unit_code": "C Blok 12",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-13",
+    "block": "C",
+    "unit_no": 13,
+    "unit_code": "C Blok 13",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-27",
+    "block": "C",
+    "unit_no": 27,
+    "unit_code": "C Blok 27",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-29",
+    "block": "C",
+    "unit_no": 29,
+    "unit_code": "C Blok 29",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-34",
+    "block": "C",
+    "unit_no": 34,
+    "unit_code": "C Blok 34",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-C-36",
+    "block": "C",
+    "unit_no": 36,
+    "unit_code": "C Blok 36",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-37",
+    "block": "C",
+    "unit_no": 37,
+    "unit_code": "C Blok 37",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-C-38",
+    "block": "C",
+    "unit_no": 38,
+    "unit_code": "C Blok 38",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-40",
+    "block": "C",
+    "unit_no": 40,
+    "unit_code": "C Blok 40",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": true
+  },
+  {
+    "id": "SIMA-C-48",
+    "block": "C",
+    "unit_no": 48,
+    "unit_code": "C Blok 48",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-50",
+    "block": "C",
+    "unit_no": 50,
+    "unit_code": "C Blok 50",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-53",
+    "block": "C",
+    "unit_no": 53,
+    "unit_code": "C Blok 53",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-54",
+    "block": "C",
+    "unit_no": 54,
+    "unit_code": "C Blok 54",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-56",
+    "block": "C",
+    "unit_no": 56,
+    "unit_code": "C Blok 56",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-C-58",
+    "block": "C",
+    "unit_no": 58,
+    "unit_code": "C Blok 58",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-1",
+    "block": "D",
+    "unit_no": 1,
+    "unit_code": "D Blok 1",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-3",
+    "block": "D",
+    "unit_no": 3,
+    "unit_code": "D Blok 3",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-5",
+    "block": "D",
+    "unit_no": 5,
+    "unit_code": "D Blok 5",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-7",
+    "block": "D",
+    "unit_no": 7,
+    "unit_code": "D Blok 7",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-8",
+    "block": "D",
+    "unit_no": 8,
+    "unit_code": "D Blok 8",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-9",
+    "block": "D",
+    "unit_no": 9,
+    "unit_code": "D Blok 9",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-13",
+    "block": "D",
+    "unit_no": 13,
+    "unit_code": "D Blok 13",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-14",
+    "block": "D",
+    "unit_no": 14,
+    "unit_code": "D Blok 14",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-19",
+    "block": "D",
+    "unit_no": 19,
+    "unit_code": "D Blok 19",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-22",
+    "block": "D",
+    "unit_no": 22,
+    "unit_code": "D Blok 22",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-27",
+    "block": "D",
+    "unit_no": 27,
+    "unit_code": "D Blok 27",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-29",
+    "block": "D",
+    "unit_no": 29,
+    "unit_code": "D Blok 29",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-30",
+    "block": "D",
+    "unit_no": 30,
+    "unit_code": "D Blok 30",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-32",
+    "block": "D",
+    "unit_no": 32,
+    "unit_code": "D Blok 32",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-33",
+    "block": "D",
+    "unit_no": 33,
+    "unit_code": "D Blok 33",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-35",
+    "block": "D",
+    "unit_no": 35,
+    "unit_code": "D Blok 35",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-37",
+    "block": "D",
+    "unit_no": 37,
+    "unit_code": "D Blok 37",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-41",
+    "block": "D",
+    "unit_no": 41,
+    "unit_code": "D Blok 41",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-45",
+    "block": "D",
+    "unit_no": 45,
+    "unit_code": "D Blok 45",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-D-46",
+    "block": "D",
+    "unit_no": 46,
+    "unit_code": "D Blok 46",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-1",
+    "block": "E",
+    "unit_no": 1,
+    "unit_code": "E Blok 1",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-4",
+    "block": "E",
+    "unit_no": 4,
+    "unit_code": "E Blok 4",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-15",
+    "block": "E",
+    "unit_no": 15,
+    "unit_code": "E Blok 15",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-16",
+    "block": "E",
+    "unit_no": 16,
+    "unit_code": "E Blok 16",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-24",
+    "block": "E",
+    "unit_no": 24,
+    "unit_code": "E Blok 24",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-25",
+    "block": "E",
+    "unit_no": 25,
+    "unit_code": "E Blok 25",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-27",
+    "block": "E",
+    "unit_no": 27,
+    "unit_code": "E Blok 27",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-30",
+    "block": "E",
+    "unit_no": 30,
+    "unit_code": "E Blok 30",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-32",
+    "block": "E",
+    "unit_no": 32,
+    "unit_code": "E Blok 32",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-34",
+    "block": "E",
+    "unit_no": 34,
+    "unit_code": "E Blok 34",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-37",
+    "block": "E",
+    "unit_no": 37,
+    "unit_code": "E Blok 37",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-39",
+    "block": "E",
+    "unit_no": 39,
+    "unit_code": "E Blok 39",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-41",
+    "block": "E",
+    "unit_no": 41,
+    "unit_code": "E Blok 41",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-42",
+    "block": "E",
+    "unit_no": 42,
+    "unit_code": "E Blok 42",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-43",
+    "block": "E",
+    "unit_no": 43,
+    "unit_code": "E Blok 43",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-44",
+    "block": "E",
+    "unit_no": 44,
+    "unit_code": "E Blok 44",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-47",
+    "block": "E",
+    "unit_no": 47,
+    "unit_code": "E Blok 47",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-48",
+    "block": "E",
+    "unit_no": 48,
+    "unit_code": "E Blok 48",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-49",
+    "block": "E",
+    "unit_no": 49,
+    "unit_code": "E Blok 49",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-50",
+    "block": "E",
+    "unit_no": 50,
+    "unit_code": "E Blok 50",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-51",
+    "block": "E",
+    "unit_no": 51,
+    "unit_code": "E Blok 51",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-52",
+    "block": "E",
+    "unit_no": 52,
+    "unit_code": "E Blok 52",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-53",
+    "block": "E",
+    "unit_no": 53,
+    "unit_code": "E Blok 53",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  },
+  {
+    "id": "SIMA-E-54",
+    "block": "E",
+    "unit_no": 54,
+    "unit_code": "E Blok 54",
+    "status": "Bos",
+    "active_contract_id": null,
+    "is_highlighted": false
+  }
+]

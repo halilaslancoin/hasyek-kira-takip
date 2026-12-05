@@ -8407,6 +8407,18 @@ export default function App() {
           --border: #E5E7EB;
           --text: #111827;
           --text-soft: #6B7280;
+  , syncProperties = async () => {
+    try {
+      const response = await fetch('/src/data/property_master.json');
+      const props = await response.json();
+      localStorage.setItem('hasyek:properties', JSON.stringify(props));
+      setProperties(props);
+      alert(props.length + ' mülk yüklendi.');
+    } catch (e) {
+      console.error('Sync hatası: ', e);
+      alert('Yükleme hatası: ' + e.message);
+    }
+  };
           --success: #10B981;
           --warning: #F59E0B;
           --danger: #EF4444;
