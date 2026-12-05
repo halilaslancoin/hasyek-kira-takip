@@ -41,6 +41,7 @@ import {
   bulunanEtiketler,
   OCR_BULUNAN_ANAHTARLAR
 } from "./contractParser.mjs";
+import { taranmisSozlesmeyiOku } from "./contractOcr.mjs";
 import { xlsxSatirlariniOku } from "./xlsxLite.mjs";
 import {
   metindenHareketlerAyrintili,
@@ -49,6 +50,8 @@ import {
 } from "./statementParser.mjs";
 
 import { kiraTakvimi, vadeTarihi, SENET_SAYISI, KIRA_AYI } from "./leaseSchedule.mjs";
+import SenetPage from "./SenetPage";
+import SenetModal from "./SenetModal";
 
 const isoTarih = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
@@ -802,7 +805,10 @@ export default function App() {
     tasinmazNo: "", propertyAd: "", ilce: "", landlordName: "HAS YEK YAPI İNŞAAT TİCARET A.Ş.",
     tenantName: "", tenantPhone: "", tenantTc: "", tenantAddress: "", rentAmount: "", startDate: "",
     odemeGunu: "", deposit: "", docUrl: null,
-    landlordPhone: "", iban: "", leaseDuration: "", paymentMethod: ""
+    landlordPhone: "", iban: "", leaseDuration: "", paymentMethod: "",
+    daireTipi: "",               // selected apartment type code (e.g. "2+1-DUBLEKS-A")
+    netM2: "",                  // net m² (auto-filled when type selected)
+    brütM2: ""                  // brüt m² (auto-filled when type selected)
   });
   // En son başlatılan sözleşme: "Borçlandır"/"Senet oluştur" düğmeleri form
   // doldurulmadan da bu sözleşme üzerinde çalışabilsin.
@@ -879,6 +885,8 @@ export default function App() {
   const accountEmail = session?.user?.email || "";
 
   const [tab, setTab] = useState("ozet");
+  const [senetModalOpen, setSenetModalOpen] = useState(false);
+  const [seçiliKiracı, setSeçiliKiracı] = useState(null);
   const [paymentFilterTab, setPaymentFilterTab] = useState("Tümü");
   const [notifOpen, setNotifOpen] = useState(false);
 
@@ -5536,6 +5544,15 @@ export default function App() {
                 <Pencil size={14} /> Düzenle
               </button>
               <button
+                className="hy-btn primary sm"
+                onClick={() => {
+                  setSeçiliKiracı(tenant);
+                  setSenetModalOpen(true);
+                }}
+              >
+                <FileText size={14} /> Senet Hazırla (.docx)
+              </button>
+              <button
                 className="hy-btn danger sm"
                 onClick={() => {
                   if (
@@ -6789,345 +6806,18 @@ export default function App() {
 
   function renderSenetlerTab() {
     return (
-      <>
-        <div
-          className="hy-topbar"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center"
-          }}
-        >
-          <div>
-            <h1 className="hy-page-title">
-              Senet Yönetimi & Ödeme Durumları
-            </h1>
-            <p className="hy-page-sub">
-              Senetlerin ödendi/ödenmedi durumlarını manuel güncelleyebilir veya
-              banka ekstresi ile eşleştirebilirsiniz.
-            </p>
-          </div>
-          <div>
-            <button
-              className="hy-btn primary"
-              onClick={() => {
-                setPrintNoteData({
-                  kesideTarihi: todayStr(),
-                  kesideYeri: "İSTANBUL",
-                  odemeTarihi: todayStr(),
-                  tutar: "33000",
-                  senetNo: "1/12",
-                  borcluAdi: "",
-                  borcluTc: "",
-                  borcluAdres: ""
-                });
-                setPrintModalOpen(true);
-              }}
-            >
-              <Printer size={16} /> Yeni Senet Taslağı Hazırla / Yazdır
-            </button>
-          </div>
-        </div>
-
-        <div className="hy-panel" style={{ padding: 24 }}>
-          <h3 style={{ marginTop: 0, marginBottom: 14 }}>Tüm Senet Listesi</h3>
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              fontSize: "13.5px"
-            }}
-          >
-            <thead>
-              <tr
-                style={{
-                  background: "#f8f9fa",
-                  textAlign: "left",
-                  color: "var(--text-soft)"
-                }}
-              >
-                <th style={{ padding: 12 }}>Kiracı</th>
-                <th style={{ padding: 12 }}>Senet No</th>
-                <th style={{ padding: 12 }}>Vade Tarihi</th>
-                <th style={{ padding: 12 }}>Tutar</th>
-                <th style={{ padding: 12 }}>Ödeme Durumu (Senet)</th>
-                <th style={{ padding: 12, textAlign: "right" }}>İşlem</th>
-              </tr>
-            </thead>
-            <tbody>
-              {promissoryNotes.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan="6"
-                    style={{
-                      padding: 20,
-                      textAlign: "center",
-                      color: "var(--text-soft)"
-                    }}
-                  >
-                    Kayıtlı senet bulunmuyor.
-                  </td>
-                </tr>
-              ) : (
-                promissoryNotes.map((n) => (
-                  <tr key={n.id} style={{ borderBottom: "1px solid #eee" }}>
-                    <td style={{ padding: 12, fontWeight: "600" }}>
-                      {n.tenantName}
-                    </td>
-                    <td style={{ padding: 12 }}>{n.senetNo}</td>
-                    <td style={{ padding: 12 }}>{fmtDate(n.dueDate)}</td>
-                    <td style={{ padding: 12, fontWeight: "600" }}>
-                      {fmtMoney(n.amount)}
-                    </td>
-                    <td style={{ padding: 12 }}>
-                      <select
-                        value={n.status || "Ödenmedi (Senet)"}
-                        onChange={(e) => {
-                          const newStatus = e.target.value;
-                          const updated = promissoryNotes.map((item) =>
-                            item.id === n.id
-                              ? { ...item, status: newStatus }
-                              : item
-                          );
-                          saveNotes(updated);
-                        }}
-                        style={{
-                          padding: "4px 8px",
-                          fontSize: "12.5px",
-                          borderRadius: 6,
-                          fontWeight: "600"
-                        }}
-                      >
-                        <option value="Ödendi (Senet)">Ödendi</option>
-                        <option value="Ödenmedi (Senet)">Ödenmedi</option>
-                        <option value="Eksik">Eksik / Alınmadı</option>
-                      </select>
-                    </td>
-                    <td style={{ padding: 12, textAlign: "right" }}>
-                      <button
-                        className="hy-btn primary sm"
-                        onClick={() => {
-                          setPrintNoteData({
-                            kesideTarihi: todayStr(),
-                            kesideYeri: "İSTANBUL",
-                            odemeTarihi: n.dueDate,
-                            tutar: n.amount,
-                            senetNo: n.senetNo,
-                            borcluAdi: n.tenantName,
-                            borcluTc: "",
-                            borcluAdres: ""
-                          });
-                          setPrintModalOpen(true);
-                        }}
-                      >
-                        Yazdır
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {printModalOpen && (
-          <Modal
-            title="Senet Taslağı Oluştur ve Yazdır"
-            onClose={() => setPrintModalOpen(false)}
-            wide
-          >
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 20
-              }}
-            >
-              <div
-                style={{ display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                <div className="hy-form-grid">
-                  <Field label="Keşide Tarihi">
-                    <input
-                      type="date"
-                      value={printNoteData.kesideTarihi}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          kesideTarihi: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Keşide Yeri">
-                    <input
-                      value={printNoteData.kesideYeri}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          kesideYeri: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Ödeme Vade Tarihi">
-                    <input
-                      type="date"
-                      value={printNoteData.odemeTarihi}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          odemeTarihi: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Senet No">
-                    <input
-                      value={printNoteData.senetNo}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          senetNo: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Tutar (₺)">
-                    <input
-                      type="number"
-                      value={printNoteData.tutar}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          tutar: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Borçlu Adı Soyadı">
-                    <input
-                      value={printNoteData.borcluAdi}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          borcluAdi: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Borçlu T.C. No">
-                    <input
-                      value={printNoteData.borcluTc}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          borcluTc: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                  <Field label="Borçlu Adresi" span>
-                    <input
-                      value={printNoteData.borcluAdres}
-                      onChange={(e) =>
-                        setPrintNoteData({
-                          ...printNoteData,
-                          borcluAdres: e.target.value
-                        })
-                      }
-                    />
-                  </Field>
-                </div>
-                <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
-                  <button
-                    className="hy-btn primary"
-                    onClick={() => window.print()}
-                  >
-                    <Printer size={16} /> Yazdır / PDF İndir
-                  </button>
-                </div>
-              </div>
-
-              <div
-                id="printable-senet"
-                style={{
-                  background: "#fff",
-                  border: "2px solid #111",
-                  padding: 20,
-                  borderRadius: 8,
-                  fontSize: "12px",
-                  fontFamily: "monospace",
-                  color: "#000"
-                }}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    borderBottom: "1px solid #111",
-                    paddingBottom: 8,
-                    marginBottom: 10
-                  }}
-                >
-                  <div>
-                    <strong>Keşide Tarihi:</strong>{" "}
-                    {fmtDate(printNoteData.kesideTarihi)}
-                  </div>
-                  <div>
-                    <strong>Keşide Yeri:</strong> {printNoteData.kesideYeri}
-                  </div>
-                  <div>
-                    <strong>Ödeme Tarihi:</strong>{" "}
-                    {fmtDate(printNoteData.odemeTarihi)}
-                  </div>
-                  <div>
-                    <strong>Tutar:</strong> #{fmtMoney(printNoteData.tutar)}#
-                  </div>
-                  <div>
-                    <strong>Senet No:</strong> {printNoteData.senetNo}
-                  </div>
-                </div>
-                <p style={{ lineHeight: 1.6 }}>
-                  İşbu emre yazılı senet mukabilinde{" "}
-                  <strong>{fmtDate(printNoteData.odemeTarihi)}</strong> tarihinde{" "}
-                  <strong>HAS YEK YAPI İNŞAAT TİCARET A.Ş.</strong>{" "}
-                  veyahut emrühavalesine yukarıda yazılı #{printNoteData.tutar}{" "}
-                  Türk Lirası# ödeyeceğim. Bedeli NAKDEN ahzolunmuştur. İşbu
-                  bononun gününde ödenmemesi halinde diğer bonoların da
-                  muacceliyet kazanacağını, bu durumda icra masraflarını ve
-                  avukatlık ücretini ödeyeceğimi, ihtilaf halinde{" "}
-                  <strong>ANADOLU MAHKEMELERİ</strong> mahkemeleri ve icra
-                  dairelerinin yetkili olduğunu şimdiden kabul ediyorum.
-                </p>
-                <div
-                  style={{
-                    marginTop: 30,
-                    display: "flex",
-                    justifyContent: "space-between"
-                  }}
-                >
-                  <div>
-                    <strong>Borçlu:</strong> {printNoteData.borcluAdi || "—"}
-                    <br />
-                    <strong>T.C./Vergi No:</strong>{" "}
-                    {printNoteData.borcluTc || "—"}
-                    <br />
-                    <strong>Adres:</strong> {printNoteData.borcluAdres || "—"}
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <strong>İmza:</strong>
-                    <br />
-                    <br />
-                    <br />
-                    (Islak İmza)
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Modal>
-        )}
-      </>
+      <SenetPage
+        properties={properties}
+        people={people}
+        saveNotes={saveNotes}
+        removeById={removeById}
+        promissoryNotes={promissoryNotes}
+        setPromissoryNotes={setPromissoryNotes}
+        uid={uid}
+        todayStr={todayStr}
+        fmtMoney={fmtMoney}
+        fmtDate={fmtDate}
+      />
     );
   }
 
@@ -8803,6 +8493,13 @@ export default function App() {
           #printable-senet { position: absolute; left: 0; top: 0; width: 100%; border: none !important; }
         }
       `}</style>
+      {senetModalOpen && seçiliKiracı && (
+        <SenetModal
+          kiracı={seçiliKiracı}
+          onClose={() => setSenetModalOpen(false)}
+          onYazdır={() => {}}
+        />
+      )}
     </div>
   );
 }
