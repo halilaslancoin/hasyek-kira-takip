@@ -8285,7 +8285,7 @@ export default function App() {
 
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
-      <div className="hy-sidebar md:block transition-all duration-300 ease-in-out w-64 {sidebarCollapsed && 'w-20'} fixed inset-y-0 left-0 z-50 {mobileSidebarOpen && '-translate-x-full'} {!mobileSidebarOpen && 'translate-x-0'}">
+      <div className="hy-sidebar md:block transition-all duration-300 ease-in-out w-64 {sidebarCollapsed && 'w-20'} fixed inset-y-0 left-0 z-50 {!mobileSidebarOpen && '-translate-x-full'} {mobileSidebarOpen && 'translate-x-0'}">
         <div className="hy-sidebar-brand flex items-center justify-between">
           <img
             src="/img_9421.png"
