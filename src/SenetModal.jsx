@@ -126,7 +126,7 @@ export default function SenetModal({
 
   return (
     <div className="hy-modal-backdrop" onClick={onClose}>
-      <div className="hy-modal" style={{ maxWidth: "900px", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
+      <div className="hy-modal" style={{ maxWidth: "95vw", maxHeight: "90vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
         <div className="hy-modal-head">
           <h3>Senet Hazırla (.docx)</h3>
           <button className="hy-modal-close" onClick={onClose}>
