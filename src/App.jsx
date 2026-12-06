@@ -55,6 +55,7 @@ import {
 import { kiraTakvimi, vadeTarihi, SENET_SAYISI, KIRA_AYI } from "./leaseSchedule.mjs";
 import SenetPage from "./SenetPage";
 import SenetModal from "./SenetModal";
+import DaireListesiTab from "./components/DaireListesiTab";
 
 const isoTarih = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
@@ -8399,7 +8400,7 @@ export default function App() {
         {tab === "banka" && renderBankaTab()}
         {tab === "ayarlar" && renderAyarlarTab()}
         {tab === "menu" && renderMenuTab()}
-        {tab === "daire_listesi" && <DaireListesiTab properties={properties} people={people} contracts={contracts} setProperties={setProperties} />}
+        {tab === "daire_listesi" && <DaireListesiTab key="daire_listesi" properties={properties} people={people} contracts={contracts} setProperties={setProperties} />}
       </main>
 
       {renderTopluBildirimModal()}
