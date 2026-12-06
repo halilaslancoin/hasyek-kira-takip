@@ -8439,7 +8439,7 @@ export default function App() {
           --text-soft: #6B7280;
   , syncProperties = async () => {
     try {
-      const response = await fetch('/src/data/property_master.json');
+      const response = await fetch('/src/data/daire_listesi.json');
       const props = await response.json();
       localStorage.setItem('hasyek:properties', JSON.stringify(props));
       setProperties(props);
