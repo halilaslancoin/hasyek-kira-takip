@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { useState, useEffect, useMemo, useRef } from "react";
 import {
+  Lock,
+  LockOpen,
   Home,
   Store,
   Users,
@@ -890,7 +892,9 @@ export default function App() {
   const [paymentFilterTab, setPaymentFilterTab] = useState("Tümü");
   const [notifOpen, setNotifOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarLocked, setSidebarLocked] = useState(true);
+  const [sidebarHovered, setSidebarHovered] = useState(false);
+  const isSidebarCollapsed = !sidebarLocked && !sidebarHovered;
 
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [aiQuery, setAiQuery] = useState("");
@@ -8282,32 +8286,45 @@ export default function App() {
 
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
-      <div className="hy-sidebar md:block transition-all duration-300 ease-in-out w-64 {sidebarCollapsed && 'w-20'} fixed inset-y-0 left-0 z-50 {!mobileSidebarOpen && '-translate-x-full'} {mobileSidebarOpen && 'translate-x-0'}">
+      <aside className="hy-sidebar fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200 transition-all duration-300 ease-in-out md:static md:translate-x-0 ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}" style={{ width: isSidebarCollapsed ? 80 : 260, minWidth: isSidebarCollapsed ? 80 : 260 }} onMouseEnter={!sidebarLocked ? () => setSidebarHovered(true) : null} onMouseLeave={!sidebarLocked ? () => setSidebarHovered(false) : null}>
         <div className="hy-sidebar-brand flex items-center">
           <img
             src="/img_9421.png"
             alt="HasYek Insaat Logo"
             style={{
-              width: sidebarCollapsed ? 32 : 180,
+              width: isSidebarCollapsed ? 32 : 180,
               height: "auto",
               objectFit: "contain"
             }}
           />
+          <button
+            className="hover:rounded-md hover:bg-slate-100 py-2 px-3 text-sm font-medium hidden md:flex items-center gap-2"
+            onClick={() => {
+              setSidebarLocked((prev) => !prev);
+              setSidebarHovered(false);
+            }}
+          >
+            {sidebarLocked ? <Lock size={16} /> : <LockOpen size={16} />}
+            {sidebarLocked ? "Kilit" : "Aç"}
+          </button>
         </div>
         <nav className="hy-nav">
-          {NAV.map((n) => {
+          {NAV.filter((n) => n.id !== "menu").map((n) => {
             const Icon = n.icon;
             const active = tab === n.id;
+            const navClass = `hy-nav-item ${active ? " active" : ""}`;
+            const navStyle = active ? { backgroundColor: "#4070f4", color: "white" } : {};
             return (
               <button
                 key={n.id}
-                className={"hy-nav-item" + (active ? " active" : "")}
+                className={navClass}
+                style={navStyle}
                 onClick={() => {
                   goTab(n.id);
                   setMobileSidebarOpen(false);
                 }}
               >
-                {sidebarCollapsed ? (
+                {isSidebarCollapsed ? (
                   <Icon size={18} />
                 ) : (
                   <>
@@ -8319,9 +8336,9 @@ export default function App() {
             );
           })}
         </nav>
-      </div>
+      </aside>
 
-      <main className="hy-main pb-24 md:pl-64 flex-1 min-w-0 w-full transition-all duration-300 ease-in-out">
+      <main className={isSidebarCollapsed ? "hy-main pb-24 md:pl-20 flex-1 min-w-0 w-full transition-all duration-300 ease-in-out" : "hy-main pb-24 md:pl-64 flex-1 min-w-0 w-full transition-all duration-300 ease-in-out"}>
         {depolamaUyari && (
           <div
             style={{
