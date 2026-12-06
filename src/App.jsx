@@ -3674,11 +3674,8 @@ export default function App() {
         >
           <div>
             <h1 className="hy-page-title">Özet</h1>
-            <p className="hy-page-sub">
-              İyi akşamlar, {profile.firstName || "HALİL İBRAHİM"}{" "}
-              {profile.lastName || "ASLAN"}
-            </p>
           </div>
+            
           <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
             <button
               className="hy-btn primary sm"
@@ -8286,7 +8283,7 @@ export default function App() {
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
       <div className="hy-sidebar md:block transition-all duration-300 ease-in-out w-64 {sidebarCollapsed && 'w-20'} fixed inset-y-0 left-0 z-50 {!mobileSidebarOpen && '-translate-x-full'} {mobileSidebarOpen && 'translate-x-0'}">
-        <div className="hy-sidebar-brand flex items-center justify-between">
+        <div className="hy-sidebar-brand flex items-center">
           <img
             src="/img_9421.png"
             alt="HasYek Insaat Logo"
@@ -8296,13 +8293,6 @@ export default function App() {
               objectFit: "contain"
             }}
           />
-          <button
-            className="py-1 px-2 text-xs font-medium text-gray-500 rounded hover:bg-gray-100 {sidebarCollapsed ? 'hidden md:block' : 'md:hidden'}"
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            aria-label="Sidebar'ı kapa/aç"
-          >
-            {sidebarCollapsed ? 'Genişle' : 'Küçült'}
-          </button>
         </div>
         <nav className="hy-nav">
           {NAV.map((n) => {
@@ -8330,41 +8320,6 @@ export default function App() {
           })}
         </nav>
       </div>
-<div className="md:hidden">
-      <button
-        className="py-2 px-3 text-sm font-medium text-gray-700 rounded hover:bg-gray-100"
-        onClick={() => setMobileSidebarOpen(true)}
-        aria-label="Menü"
-      >
-        <MenuIcon size={20} />
-        <span className="hidden md:inline">Menü</span>
-      </button>
-    </div>
-<div className="fixed inset-0 bg-black/40 z-40 hidden {mobileSidebarOpen && 'block'} transition-opacity duration-300"
-      onClick={() => setMobileSidebarOpen(false)}
-    ></div>
-
-      <header className="hy-topbar">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <img
-              src="/img_9421.png"
-              alt="HasYek Insaat Logo"
-              style={{
-                width: 32,
-                height: "auto",
-                objectFit: "contain"
-              }}
-            />
-            <span className="text-xl font-bold text-primary">HasYek</span>
-          </div>
-          <div className="hidden md:block">
-            <button className="hy-btn text-sm" onClick={() => setTab("ozet")}>
-              AI Asistan
-            </button>
-          </div>
-        </div>
-      </header>
 
       <main className="hy-main pb-24 md:pl-64 flex-1 min-w-0 w-full transition-all duration-300 ease-in-out">
         {depolamaUyari && (
