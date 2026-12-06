@@ -31,7 +31,8 @@ import {
   FileCheck,
   Bot,
   Send,
-  UserPlus
+  UserPlus,
+  LayoutDashboard
 } from "lucide-react";
 import * as pdfjsLib from "pdfjs-dist";
 const workerUrl = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url);
@@ -1365,15 +1366,17 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     let abonelik = null;
-    (async () => {
+    let data = {};
+(async () => {
       try {
-        const { data } = await supabase.auth.getSession();
+        const { data: sessionData } = await supabase.auth.getSession();
+        data = sessionData;
         if (alive && data?.session) await applySession(data.session);
       } catch (e) {
         reportCloud("error", hataMetni(e));
       }
       if (!alive) return;
-      setAuthReady(true);
+      setAuthReady(!!data?.session);
       const res = supabase.auth.onAuthStateChange(async (evt, s) => {
         if (!alive) return;
         if (evt === "SIGNED_OUT" || !s) {
@@ -1569,7 +1572,7 @@ export default function App() {
   useEffect(() => {
     if (!authReady) return;
     if (!session) {
-      setLoaded(true);
+      // ✅ Don't set loaded=true when no session - wait for actual login
       return;
     }
     let alive = true;
@@ -2313,6 +2316,7 @@ export default function App() {
     },
     { id: "senetler", label: "Senet Yönetimi", icon: Receipt },
     { id: "kiracilar", label: "Kiracılarım", icon: Users },
+    { id: "daire_listesi", label: "Daire Listesi", icon: LayoutDashboard },
     { id: "bildirimler", label: "Bildirim Doğrulama", icon: Bell },
     {
       id: "muhasebe_entegrasyonu",
@@ -8395,6 +8399,7 @@ export default function App() {
         {tab === "banka" && renderBankaTab()}
         {tab === "ayarlar" && renderAyarlarTab()}
         {tab === "menu" && renderMenuTab()}
+        {tab === "daire_listesi" && <DaireListesiTab properties={properties} people={people} contracts={contracts} setProperties={setProperties} />}
       </main>
 
       {renderTopluBildirimModal()}
