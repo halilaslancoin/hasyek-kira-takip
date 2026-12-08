@@ -1367,11 +1367,11 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     let abonelik = null;
-    let data = {};
-(async () => {
+    (async () => {
+      let data = null;
       try {
-        const { data: sessionData } = await supabase.auth.getSession();
-        data = sessionData;
+        const result = await supabase.auth.getSession();
+        data = result?.data;
         if (alive && data?.session) await applySession(data.session);
       } catch (e) {
         reportCloud("error", hataMetni(e));
@@ -1571,11 +1571,11 @@ export default function App() {
 
   // Veriler yalnızca oturum bilindikten sonra, o kullanıcının alanından yüklenir.
   useEffect(() => {
-    if (!authReady) return;
     if (!session) {
-      // ✅ Don't set loaded=true when no session - wait for actual login
+      setLoaded(true);
       return;
     }
+    if (!authReady) return;
     let alive = true;
     (async () => {
       const load = async (key, setter, fallback) => {
@@ -8400,7 +8400,7 @@ export default function App() {
         {tab === "banka" && renderBankaTab()}
         {tab === "ayarlar" && renderAyarlarTab()}
         {tab === "menu" && renderMenuTab()}
-        {tab === "daire_listesi" && <DaireListesiTab key="daire_listesi" properties={properties} people={people} contracts={contracts} setProperties={setProperties} />}
+        {tab === "daire_listesi" && <DaireListesiTab properties={properties} people={people} contracts={contracts} setProperties={setProperties} />}
       </main>
 
       {renderTopluBildirimModal()}
@@ -8440,7 +8440,7 @@ export default function App() {
           --text-soft: #6B7280;
   , syncProperties = async () => {
     try {
-      const response = await fetch('/src/data/daire_listesi.json');
+      const response = await fetch('/src/data/property_master.json');
       const props = await response.json();
       localStorage.setItem('hasyek:properties', JSON.stringify(props));
       setProperties(props);
