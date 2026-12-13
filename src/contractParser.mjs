@@ -1,23 +1,31 @@
 /* -------------------------------------------------------------------------
    KİRA SÖZLEŞMESİ METİN AYRIŞTIRICI (saf fonksiyonlar)
    -------------------------------------------------------------------------
-   DOM'a, PDF'e veya OCR motoruna bağlı değildir: eline düz metin (ister PDF
-   metin katmanından, ister Tesseract OCR'dan gelsin) alır ve sözleşme
-   alanlarını çıkarır. Bu sayede ayrıştırma ayrı test edilebilir
-   (bkz. contractParser.test.mjs).
+   DOM'a, PDF'e veya OCR motoruna bağlı değildir: eline düz metin alır ve
+   sözleşme alanlarını çıkarır. Yazım/OCR hataları olsa dahi TC/Vergi No,
+   telefon, ad-soyad/unvan, adres, tarih, kira bedeli, depozito ve IBAN
+   bilgilerini yakalar.
+   ------------------------------------------------------------------------- */
 
-   Belgeler taranmış bir formdur: her satır "Etiket  Değer" biçimindedir.
-   Bu yüzden ayrıştırma SIRALI İLERİ TARAMA ile yapılır:
-     * Etiketler belgede göründükleri sırayla tanımlıdır (ALAN_SIRASI).
-     * Her etiket, bir öncekinin bittiği yerden itibaren aranır; böylece
-       iki kez geçen etiketler (ör. "Tel. No") birbirine karışmaz.
-     * Bir alanın değeri, etiketin bittiği yerden bir sonraki bulunan
-       etikete kadar olan metindir; böylece alt satıra taşan adres gibi
-       değerler de eksiksiz alınır.
-------------------------------------------------------------------------- */
+const OCR_RAKAM_DUZELTME = {
+  O: "0",
+  o: "0",
+  Q: "0",
+  q: "0",
+  D: "0",
+  I: "1",
+  l: "1",
+  i: "1",
+  Z: "2",
+  z: "2",
+  S: "5",
+  s: "5",
+  G: "6",
+  g: "6",
+  B: "8",
+  b: "8"
+};
 
-// Türkçe harfleri 1:1 ASCII'ye indirger. Uzunluk korunduğu için
-// sadeleştirilmiş metinde bulunan konum orijinal metinde de geçerlidir.
 export const trSadelestir = (s) =>
   String(s || "")
     .replace(/[İIıi]/g, "i")
@@ -31,19 +39,34 @@ export const trSadelestir = (s) =>
     .replace(/[Ûû]/g, "u")
     .toLowerCase();
 
-// Alanlar, belgede göründükleri sırayla. Her alan için birden fazla etiket
-// yazılabilir: taranmış asıl sözleşme formu ve daha genel şablon birlikte
-// desteklenir, en erken eşleşen kazanır. Kalıplar trSadelestir'den geçmiş
-// (küçük harf, Türkçe harfsiz) metne uygulanır.
+export const rakamNormalizeEt = (s) =>
+  String(s || "").replace(/[OoQqDIliZzSsGgBb]/g, (ch) => OCR_RAKAM_DUZELTME[ch] ?? ch);
+
 const ALAN_SIRASI = [
   // --- Taşınmaz bilgileri ---
-  { key: "daire", etiketler: [/daire\s*numaras/, /daire\s*no/, /dairesi/] },
-  { key: "ilIlce", etiketler: [/ili\s*\/\s*ilcesi/] },
-  { key: "adaParsel", etiketler: [/ada\s*\/?\s*parsel\s*no/] },
-  { key: "mahalle", etiketler: [/mahallesi/] },
-  { key: "sokak", etiketler: [/cadde\s*\/\s*sokagi/, /sokagi/, /cadde/] },
-  { key: "disKapiNo", etiketler: [/dis\s*kapi/] },
-  { key: "cins", etiketler: [/kiralanan[in]{0,4}\s*cinsi/, /kiralanan\s*se[yi][il]?n\s*cinsi/] },
+  {
+    key: "daire",
+    etiketler: [
+      /daire\s*numaras[il]?/,
+      /daire\s*no/,
+      /kat[il]?\s*[,.\-/]?\s*blok/,
+      /blok\s*[-–/]?\s*daire/,
+      /dairesi/
+    ]
+  },
+  { key: "ilIlce", etiketler: [/il[il]?\s*\/\s*ilcesi?/, /il[il]?\s*ilce/] },
+  { key: "adaParsel", etiketler: [/ada\s*\/?\s*parsel\s*no?/] },
+  { key: "mahalle", etiketler: [/mahallesi/, /mah\.?\b/] },
+  { key: "sokak", etiketler: [/cadde\s*\/\s*sokag[il]?/, /sokag[il]?/, /cadde/] },
+  { key: "disKapiNo", etiketler: [/d[il]s\s*kap[il]?\s*no?/, /kap[il]\s*no?/] },
+  {
+    key: "cins",
+    etiketler: [
+      /kiralanan[in]{0,4}\s*cinsi/,
+      /kiralanan\s*se[yi][il]?n\s*cinsi/,
+      /cinsi/
+    ]
+  },
 
   // --- Kiraya veren (malik) ---
   {
@@ -51,7 +74,8 @@ const ALAN_SIRASI = [
     etiketler: [
       /kiraya\s*verenin\s*ad[il]\s*soyad[il]\s*\/?\s*t\.?c\.?\s*kimlik\s*no/,
       /kiraya\s*verenin\s*ad[il]/,
-      /kiraya\s*veren/
+      /kiraya\s*veren/,
+      /kiralayan[in]{0,4}\s*ad[il]/
     ]
   },
   {
@@ -59,11 +83,14 @@ const ALAN_SIRASI = [
     etiketler: [
       /kiralayan[in]{0,4}\s*telefon\s*no/,
       /kiralayan[in]{0,4}\s*tel\.?\s*no/,
+      /kiraya\s*veren[in]{0,4}\s*tel/,
       /tel\.?\s*no/
     ]
   },
-  // Yeni Word şablonunda bulunur; form alanı değil ama kaydı tutulur.
-  { key: "malikVergiNo", etiketler: [/kiralayan[in]{0,4}\s*vergi\s*no/] },
+  {
+    key: "malikVergiNo",
+    etiketler: [/kiralayan[in]{0,4}\s*vergi\s*no/, /kiraya\s*veren[in]{0,4}\s*vergi\s*no/]
+  },
   {
     key: "malikAdres",
     etiketler: [
@@ -74,8 +101,15 @@ const ALAN_SIRASI = [
   },
 
   // --- Kiracı ---
-  // Yalın "Kiracı" etiketi; "Kiracının ..." ile eşleşmemesi için sözcük sınırı var.
-  { key: "kiraciAdi", etiketler: [/kiracinin\s*ad[il]\s*soyad[il]\s*\/?\s*t\.?c\.?\s*kimlik\s*no/, /kirac[il]\b/] },
+  {
+    key: "kiraciAdi",
+    etiketler: [
+      /kirac[il]n[in]{0,3}\s*ad[il]\s*soyad[il]\s*\/?\s*t\.?c\.?\s*kimlik\s*no/,
+      /kirac[il]\s*f[il]rma/,
+      /kirac[il]\s*unvan[il]?/,
+      /kirac[il]\b/
+    ]
+  },
   {
     key: "kiraciTel",
     etiketler: [
@@ -85,37 +119,66 @@ const ALAN_SIRASI = [
       /tel\.?\s*no/
     ]
   },
-  { key: "kiraciTc", etiketler: [/kiracinin\s*t\.?c\.?\s*kimlik\s*no/, /kimlik\s*no/] },
-  { key: "kiraciAdres", etiketler: [/kiracinin\s*adresi/, /kirac[il]\s*adres/] },
+  {
+    key: "kiraciTc",
+    etiketler: [
+      /kirac[il]n[in]{0,3}\s*t\.?c\.?\s*kimlik\s*\/\s*pasaport\s*no/,
+      /kirac[il]n[in]{0,3}\s*t\.?c\.?\s*kimlik\s*no/,
+      /kirac[il]n[in]{0,3}\s*vergi\s*no/,
+      /t\.?c\.?\s*kimlik\s*no/,
+      /vergi\s*no/,
+      /kimlik\s*no/
+    ]
+  },
+  {
+    key: "kiraciAdres",
+    etiketler: [/kirac[il]n[in]{0,3}\s*adresi/, /kirac[il]\s*adres/]
+  },
 
   // --- Akit ve bedel ---
-  { key: "akdinBaslangic", etiketler: [/akdin\s*baslang[il]c/, /kiranin\s*baslang[il]c/] },
+  {
+    key: "akdinBaslangic",
+    etiketler: [
+      /akdin\s*baslang[il]c\s*tar[il]h[il]?/,
+      /akdin\s*baslang[il]c/,
+      /kiranin\s*baslang[il]c/
+    ]
+  },
   { key: "akdinSuresi", etiketler: [/akdin\s*suresi/, /kira\s*muddeti/] },
-  // "… AYLIK Kira Bedeli" bir çarpan olabilir (ör. "ALTI AYLIK Kira Bedeli
-  // 210.000"): altı aylık tutar aylık kira sanılmamalı.
-  { key: "yillikKira", etiketler: [/(?<!\d{1,2}\s)(?<!iki\s)(?<!uc\s)(?<!alti\s)yillik\s*kira/, /bir\s*senelik\s*kira/] },
+  {
+    key: "yillikKira",
+    etiketler: [
+      /(?<!\d{1,2}\s)(?<!iki\s)(?<!uc\s)(?<!alti\s)yillik\s*kira\s*bedel[il]?/,
+      /(?<!\d{1,2}\s)(?<!iki\s)(?<!uc\s)(?<!alti\s)yillik\s*kira/,
+      /bir\s*senelik\s*kira\s*kars[il]l[il]g[il]?/,
+      /bir\s*senelik\s*kira/
+    ]
+  },
   {
     key: "aylikKira",
     etiketler: [
+      /(?<!\d{1,2}\s)(?<!alti\s)(?<!iki\s)(?<!uc\s)(?<!dort\s)(?<!bes\s)(?<!yedi\s)(?<!sekiz\s)(?<!dokuz\s)(?<!on\s)aylik\s*kira\s*bedel[il]?/,
       /(?<!\d{1,2}\s)(?<!alti\s)(?<!iki\s)(?<!uc\s)(?<!dort\s)(?<!bes\s)(?<!yedi\s)(?<!sekiz\s)(?<!dokuz\s)(?<!on\s)aylik\s*kira/,
+      /bir\s*aylik\s*kira\s*kars[il]l[il]g[il]?/,
       /bir\s*aylik\s*kira/
     ]
   },
   {
     key: "odemeSekli",
     etiketler: [
+      /kira\s*bedelinin\s*odeme\s*sekl[il]?/,
       /\w{0,12}\s*bedelinin\s*odeme\s*sekl[il]?/,
       /kiranin\s*ne\s*zaman\s*odenecegi/,
       /odeme\s*sekl[il]?/
     ]
   },
-  // IBAN satırı değeri doğrudan vermez ama sonraki alanların sınırını belirler.
   {
     key: "iban",
     etiketler: [
       /kiranin\s*odenecegi\s*banka\s*ad[il]\s*ve\s*iban\s*numaras[il]?/,
       /nolu\s*iban/,
-      /iban\s*numaras/
+      /iban\s*numaras[il]?/,
+      /iban/
     ]
   },
   {
@@ -126,43 +189,45 @@ const ALAN_SIRASI = [
       /kiralananin\s*hangi\s*amacla\s*kullanilacag[il]?/
     ]
   },
-  { key: "durum", etiketler: [/kiralananin\s*durumu/] },
+  { key: "durum", etiketler: [/kiralanan[in]{0,4}\s*durumu/] },
   {
     key: "demirbaslar",
     etiketler: [
-      /kiralananla\s*birlikte\s*tels[il]m[\s\S]{0,120}?demirbaslar/,
+      /kiralananla\s*birlikte\s*tesl[il]m[\s\S]{0,120}?demirbaslar/,
       /kiralananla\s*birlikte\s*teslim/,
       /kiralananda\s*bulunan\s*demirbaslar/
     ]
   },
-
-  // --- Kefil (yalnızca genel şablonda bulunur, en sonda) ---
-  { key: "kefil", etiketler: [/garantor\s*ve\s*musterek\s*muteselsil\s*kefilin[\s\S]{0,80}?adresi/] }
+  {
+    key: "kefil",
+    etiketler: [
+      /garantor\s*ve\s*musterek\s*muteselsil\s*kefilin[\s\S]{0,80}?adresi/,
+      /garantor\s*ve\s*musterek\s*muteselsil\s*kefilin/,
+      /muteselsil\s*borclu\s*ve\s*kefil/
+    ]
+  }
 ];
 
-// Form bölümü, genel koşullar başlığından önce biter; alıntılanan başlıkların
-// (ör. "Kiracı ...") koşul metinlerinde tekrar geçmesi sorun olmasın.
 const FORM_SONU_ETIKETI = /genel\s*kosullar/;
 
-// Alan değerlerinden anlamlı olanlar; hiçbiri bulunamazsa belge okunamadı sayılır.
 export const OCR_BULUNAN_ANAHTARLAR = [
   "kiraciAdi",
   "kiraciTc",
+  "kiraciTel",
   "aylikKira",
   "kiraBaslangic",
   "mahalle",
   "yillikKira",
   "daire",
-  "blokDaire"
+  "blokDaire",
+  "depozitoTutar"
 ];
 
-// Tablo hücresi değerini temizler. Taramalarda satır arasına düşen çok kısa
-// artık parçaları (ör. "EE |") atar, kenarlık ve ayırıcı işaretleri kaldırır.
 const degerKirp = (metin, bas, son, { tekSatir = false } = {}) => {
   const hamSatirlar = String(metin || "").slice(bas, son).split("\n");
-  // Baştaki boş satırları at; ilk anlamlı satır her zaman değerin başlangıcıdır.
   const ilk = hamSatirlar.findIndex((sa) => sa.trim() !== "");
   let satirlar = ilk > 0 ? hamSatirlar.slice(ilk) : hamSatirlar;
+
   if (tekSatir) {
     satirlar = satirlar.length ? [satirlar[0]] : [];
   } else if (satirlar.length > 1) {
@@ -171,25 +236,20 @@ const degerKirp = (metin, bas, son, { tekSatir = false } = {}) => {
       ...satirlar.slice(1).filter((sa) => {
         const kirp = sa.trim();
         if (!kirp) return false;
-        // "|" ile başlayan satır yeni bir tablo satırıdır: bu alana ait değil.
         if (kirp.startsWith("|")) return false;
-        // Rakam içermeyen çok kısa artık parçaları (ör. "EE |", "No.") at;
-        // sayı içeren kısa satırlar gerçek değerdir (ör. "43").
         if (/\d/.test(kirp)) return true;
         return kirp.replace(/[^\p{L}\p{N}]/gu, "").length > 4;
       })
     ];
   }
-  // Tablo hücre kenarlıkları metnin içinde kalabilir; anlam taşımazlar.
+
   let ham = satirlar.join(" ").replace(/\|/g, " ").replace(/\s+/g, " ").trim();
   ham = ham.replace(/^[\s:.;,\-–—/|_]+/, "").trim();
   ham = ham.replace(/[\s|_]+$/, "").trim();
-  // Tablo kenarlığından arta kalan tek harflik parçaları at: "DAIRE MESKEN _ I"
   ham = ham.replace(/[\s|_]+[A-ZİĞŞÇÖÜ]$/, "").trim();
-  return ham.slice(0, 200);
+  return ham.slice(0, 220);
 };
 
-// "15.000" -> 15000, "15.000,50" -> 15000, "15000 TL" -> 15000
 export const sozlesmeSayisiniAl = (s) => {
   const m = String(s || "").match(/\d[\d.,\s]*\d|\d/);
   if (!m) return "";
@@ -203,7 +263,6 @@ export const sozlesmeSayisiniAl = (s) => {
   return Number.isFinite(n) && n > 0 ? String(Math.round(n)) : "";
 };
 
-// "01/09/2025", "1.9.2025", "01-09-25" -> "2025-09-01"
 export const sozlesmeTarihiniAl = (s) => {
   const m = String(s || "").match(/(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(\d{2,4})/);
   if (!m) return "";
@@ -215,22 +274,10 @@ export const sozlesmeTarihiniAl = (s) => {
   return `${yil}-${String(ay).padStart(2, "0")}-${String(gun).padStart(2, "0")}`;
 };
 
-// T.C. kimlik 11 hane; taramalarda bir hane kaybolabildiği için 10 hane de kabul.
-export const sozlesmeTcAl = (s) => (String(s || "").match(/\b\d{10,11}\b/) || [""])[0];
-
-// Türk IBAN'ı TR + 24 hanedir. Taramalarda rakamlar harfe dönüşebildiği için
-// metindeki tüm TR+24 adayları bulunur, en çok rakam içeren seçilir; böylece
-// cümle içinde rastgele geçen "TR" harfleri IBAN sanılmaz.
-const OCR_RAKAM_DUZELTME = {
-  O: "0",
-  Q: "0",
-  D: "0",
-  I: "1",
-  L: "1",
-  S: "5",
-  B: "8",
-  Z: "2",
-  G: "6"
+export const sozlesmeTcAl = (s) => {
+  const adaylar = String(s || "").match(/\b\d{10,11}\b/g) || [];
+  if (!adaylar.length) return "";
+  return adaylar.find((a) => !/^0?5\d{8,10}$/.test(a)) || adaylar[0];
 };
 
 export const sozlesmeIbanAl = (s) => {
@@ -250,16 +297,14 @@ export const sozlesmeIbanAl = (s) => {
   );
 };
 
-// Ad/unvan değerinden rakamları ve tablo işaretlerini ayıklar.
 export const sozlesmeAdAl = (s) =>
   String(s || "")
     .replace(/\b\d+\b/g, " ")
     .replace(/[^\p{L}\s.'&-]/gu, " ")
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 100);
+    .slice(0, 120);
 
-// Verilen aralıkta [bas, son) en erken eşleşmeyi arar.
 const alanBul = (sade, etiketler, bas, son) => {
   let enIyi = null;
   for (const kaynak of etiketler) {
@@ -275,16 +320,13 @@ const alanBul = (sade, etiketler, bas, son) => {
   return enIyi;
 };
 
-// Kiracı satırının konumu ("çapa"): iki kez geçen "Tel. No" satırlarını
-// malik ve kiracı olarak ayırmak için kullanılır.
-const KIRACI_CAPA = [/kiracinin\s*ad[il]\s*soyad[il]/, /kirac[il]\b/];
-
-// Ad/unvan alanları formda tek satırdır. Kötü taramalarda değerin ardından
-// okunamayan başka tablo satırları gelebildiği için bu alanlarda yalnızca
-// ilk satır alınır (ör. "Kiracı ADAM KHODR" + çöp satırlar).
+const KIRACI_CAPA = [
+  /kirac[il]n[in]{0,3}\s*ad[il]\s*soyad[il]/,
+  /kirac[il]\s*f[il]rma/,
+  /kirac[il]\b/
+];
 const TEK_SATIR_ALANLARI = new Set(["kiraciAdi", "malikAdi"]);
 
-// Formdaki başlıkları arar ve bulunanları belge sırasına göre döndürür.
 const bulunanAlanlariBul = (sade) => {
   const formSonu = sade.search(FORM_SONU_ETIKETI);
   const bolge = formSonu > 0 ? formSonu : sade.length;
@@ -296,7 +338,7 @@ const bulunanAlanlariBul = (sade) => {
   for (const { key, etiketler } of ALAN_SIRASI) {
     let yer;
     if (key === "malikTel") yer = alanBul(sade, etiketler, 0, capaBas);
-    else if (key === "kiraciTel") {
+    else if (key === "kiraciTel" || key === "kiraciTc") {
       yer = alanBul(sade, etiketler, kiraciCapa ? kiraciCapa.son : 0, bolge);
     } else yer = alanBul(sade, etiketler, 0, bolge);
     if (yer) bulunanlar.push({ key, bas: yer.bas, son: yer.son });
@@ -305,21 +347,12 @@ const bulunanAlanlariBul = (sade) => {
   return { bulunanlar, bolge };
 };
 
-/**
- * Metinde tanınan sözleşme başlıklarının anahtarlarını döndürür.
- * Belgenin şablonla uyuşup uyuşmadığını anlamak için kullanılır.
- * @param {string} metin
- * @returns {string[]}
- */
 export const bulunanEtiketler = (metin) => {
   if (!metin || !String(metin).trim()) return [];
   return bulunanAlanlariBul(trSadelestir(metin)).bulunanlar.map((a) => a.key);
 };
 
-// "C BLOK- DAİRE 27" -> { blokDaire: "C Blok 27", daireNo: "27" }
-// Taşınmaz numarası olarak blok+daire kullanılır; yoksa ilk sayı alınır.
 export const blokDaireCoz = (s) => {
-  // "BLOK" taramada "DRLOK" gibi okunabildiği için tek harf toleranslı.
   const m = String(s || "").match(/([a-z])\s*[bdr]?\s*lok[^\d]{0,24}?(\d{1,4})/i);
   if (m) return { blokDaire: `${m[1].toUpperCase()} Blok ${m[2]}`, daireNo: m[2] };
   const d =
@@ -327,31 +360,21 @@ export const blokDaireCoz = (s) => {
   return { blokDaire: "", daireNo: d ? d[1] || d[0] : "" };
 };
 
-// Telefon satırı rakamla başlar. Harfle başlıyorsa, o kelimeler üstteki
-// ad/unvan hücresinin alt satıra taşan devamıdır (taramalarda OCR hücreleri
-// birleştirebiliyor: "Tel. No. PETROL SANAYİ TIC. LTD.ŞTİ / 0555...").
 const telefonAyir = (deger) => {
   const t = String(deger || "").trim();
   const ilkRakam = t.search(/\d/);
-  if (ilkRakam <= 0) return { ad: "", tel: t };
+  if (ilkRakam < 0) return { ad: "", tel: "" };
   const kalan = t.slice(ilkRakam).trim();
-  const tel = (kalan.match(/^[+\d][\d\s()/\-]*/) || [kalan])[0].trim();
+  const telMatch = kalan.match(/^[+\d][\d\s()/\-]*/);
+  const tel = telMatch ? telMatch[0].trim().replace(/\s*-\s*/g, " - ") : kalan;
   return { ad: t.slice(0, ilkRakam).trim(), tel };
 };
 
-// Dosya adı çoğu zaman taşınmazı verir: "D blok 14.pdf" -> D Blok 14.
 const dosyaAdindanBlok = (dosyaAdi) =>
   String(dosyaAdi || "")
     .replace(/\.(pdf|jpe?g|png)$/i, "")
     .match(/([a-z])\s*blok\s*[^\d]{0,4}(\d{1,4})/i);
 
-/**
- * Sözleşme metninden alanları çıkarır.
- * @param {string} metin PDF metin katmanı ya da OCR çıktısı
- * @param {{ dosyaAdi?: string }} [secenekler] metinde bulunamayan taşınmaz
- *   bilgisini dosya adından tamamlamak için kullanılır (ör. "D blok 14.pdf").
- * @returns {object} alan adı -> değer (bulunamayanlar boş string)
- */
 export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
   if (!metin || !String(metin).trim()) return {};
   const sade = trSadelestir(metin);
@@ -359,9 +382,6 @@ export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
 
   const ham = {};
   bulunanlar.forEach((alan, i) => {
-    // Değer, bu başlığın bittiği yerden sonraki başlığın başladığı yere kadar.
-    // İç içe geçen başlıklar (ör. "Kiracının Adı Soyadı/ T.C. Kimlik No." ile
-    // "Kimlik No") atlanır; yoksa aradaki değer kaybolur.
     let bitis = bolge;
     for (let j = i + 1; j < bulunanlar.length; j++) {
       if (bulunanlar[j].bas >= alan.son) {
@@ -374,12 +394,9 @@ export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
     });
   });
 
-  // IBAN ve depozito form tablosunda değil, özel koşullar metnindedir;
-  // bu yüzden tüm belge içinde aranır.
   const depozitoAylik = (sade.match(/depozito\s*olarak\s*(\d+)\s*ayl[i]?k/) || [])[1] || "";
   const depozitoTutarHam =
-    (sade.match(/(\d[\d.,]{3,})\s*[^\n]{0,40}?depozito/) || [])[1] || "";
-  // "her ayın 10-13. günü" veya "HER AYIN 15'inde" biçimlerini kabul et.
+    (sade.match(/(\d[\d.,]{2,})\s*[^\n]{0,50}?depozito/) || [])[1] || "";
   const odemeGunuMetni =
     sade.match(/her\s*ay[i]?n\s*(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s*\.?\s*gun/) ||
     sade.match(/her\s*ay[i]?n\s*(\d{1,2})/);
@@ -391,15 +408,23 @@ export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
 
   const daireHam = ham.daire || "";
   const daireCozum = blokDaireCoz(daireHam);
-  // Metinden gerçek bir "X Blok N" çıkmadıysa dosya adına güven.
   const dosyaBlok = dosyaAdindanBlok(secenekler.dosyaAdi);
   const malikTel = telefonAyir(ham.malikTel);
   const kiraciTel = telefonAyir(ham.kiraciTel);
 
+  const kiraciAdi = sozlesmeAdAl([ham.kiraciAdi, kiraciTel.ad].filter(Boolean).join(" "));
+  const kiraciTc =
+    sozlesmeTcAl(ham.kiraciTc) ||
+    sozlesmeTcAl(ham.kiraciAdi) ||
+    sozlesmeTcAl(ham.kefil);
+
   const sonuc = {
-    // Taşınmaz
     daire: daireHam,
-    daireNo: daireCozum.blokDaire ? daireCozum.daireNo : dosyaBlok ? dosyaBlok[2] : daireCozum.daireNo,
+    daireNo: daireCozum.blokDaire
+      ? daireCozum.daireNo
+      : dosyaBlok
+      ? dosyaBlok[2]
+      : daireCozum.daireNo,
     blokDaire:
       daireCozum.blokDaire ||
       (dosyaBlok ? `${dosyaBlok[1].toUpperCase()} Blok ${dosyaBlok[2]}` : ""),
@@ -409,17 +434,14 @@ export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
     sokak: ham.sokak || "",
     disKapiNo: (ham.disKapiNo || "").replace(/\D/g, "") || ham.disKapiNo || "",
     cins: ham.cins || "",
-    // Kiraya veren
     malikAdi: sozlesmeAdAl([ham.malikAdi, malikTel.ad].filter(Boolean).join(" ")),
     malikTel: malikTel.tel,
-    malikVergiNo: (ham.malikVergiNo || "").replace(/\D/g, ""),
+    malikVergiNo: rakamNormalizeEt(ham.malikVergiNo || "").replace(/\D/g, ""),
     malikAdres: ham.malikAdres || "",
-    // Kiracı
-    kiraciAdi: sozlesmeAdAl([ham.kiraciAdi, kiraciTel.ad].filter(Boolean).join(" ")),
+    kiraciAdi,
     kiraciTel: kiraciTel.tel,
-    kiraciTc: sozlesmeTcAl(ham.kiraciTc),
+    kiraciTc,
     kiraciAdres: ham.kiraciAdres || "",
-    // Akit ve bedel
     kiraBaslangic: sozlesmeTarihiniAl(ham.akdinBaslangic),
     akdinSuresi: ham.akdinSuresi || "",
     aylikKira: sozlesmeSayisiniAl(ham.aylikKira),
@@ -430,12 +452,49 @@ export const sozlesmeAlanlariniCikar = (metin, secenekler = {}) => {
     durum: ham.durum || "",
     demirbaslar: ham.demirbaslar || "",
     kefil: ham.kefil || "",
-    // Tüm belgeden
     iban: sozlesmeIbanAl(metin) || sozlesmeIbanAl(ham.iban),
     depozitoAylik,
     depozitoTutar: sozlesmeSayisiniAl(depozitoTutarHam)
   };
-  // Formdaki "Aylık Kira Bedeli" alanı için geriye dönük uyumlu anahtar.
+
   sonuc.kiraBedeli = sonuc.aylikKira || sonuc.yillikKira;
   return sonuc;
 };
+
+/**
+ * Ayrıştırılan sözleşme alanlarını form state'ine eşler.
+ * Bulunamayan alanları mevcut form değerinde tutar veya boş bırakır;
+ * hiçbir zaman bugünün tarihini otomatik atamaz.
+ */
+export const formaDonustur = (veri, mevcutForm = {}) => {
+  const v = veri || {};
+  const adresBirlestir = [v.mahalle, v.sokak, v.disKapiNo ? `No:${v.disKapiNo}` : ""]
+    .filter(Boolean)
+    .join(" / ");
+
+  return {
+    ...mevcutForm,
+    tasinmazNo: v.blokDaire || mevcutForm.tasinmazNo || "",
+    mulkDetay:
+      [v.daire, v.cins, v.durum].filter(Boolean).join(" - ") || mevcutForm.mulkDetay || "",
+    ilIlceMahalle: v.ilIlce || v.mahalle || mevcutForm.ilIlceMahalle || "",
+    kirayaVeren: v.malikAdi || mevcutForm.kirayaVeren || "",
+    kiraciAdSoyad: v.kiraciAdi || mevcutForm.kiraciAdSoyad || "",
+    kiraciTelefon: v.kiraciTel || mevcutForm.kiraciTelefon || "",
+    kiraciTcNo: v.kiraciTc || mevcutForm.kiraciTcNo || "",
+    kiraciAdres: v.kiraciAdres || adresBirlestir || mevcutForm.kiraciAdres || "",
+    aylikKiraBedeli: v.aylikKira || v.kiraBedeli || mevcutForm.aylikKiraBedeli || "",
+    yillikKiraBedeli: v.yillikKira || mevcutForm.yillikKiraBedeli || "",
+    akdinBaslangicTarihi: v.kiraBaslangic || mevcutForm.akdinBaslangicTarihi || "",
+    akdinSuresi: v.akdinSuresi || mevcutForm.akdinSuresi || "",
+    depozito: v.depozitoTutar || mevcutForm.depozito || "",
+    odemeSekli: v.odemeSekli || mevcutForm.odemeSekli || "",
+    iban: v.iban || mevcutForm.iban || ""
+  };
+};
+
+export const metinTemizle = (metin) =>
+  String(metin || "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
