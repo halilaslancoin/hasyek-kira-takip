@@ -22,7 +22,7 @@ export default function BildirimlerTab({
 }) {
 const kiracilar = people.filter((p) => p.role === "Kiracı");
 const yayinda = kiracilar.filter((k) => k.tenantShare?.email);
-const bugun = todayStr();
+const bugun = typeof todayStr === "function" ? todayStr() : new Date().toISOString().slice(0, 10);
 const bugunKayitlar = bildirimKayitlari.filter(
   (k) => String(k.gonderim_gun || "").slice(0, 10) === bugun
 );

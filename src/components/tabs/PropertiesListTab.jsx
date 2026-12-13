@@ -3,6 +3,14 @@ import { Building2, Pencil, Plus } from "lucide-react";
 import PropertyWizardModal from "./PropertyWizardModal";
 
 export default function PropertiesListTab({
+  wizardOpen,
+  wizardDraft,
+  setWizardDraft,
+  editingProperty,
+  closeWizard,
+  Modal,
+  Field,
+  finishWizard,
   properties,
   propertyStatusFilter,
   setPropertyStatusFilter,

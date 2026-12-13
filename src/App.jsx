@@ -3296,76 +3296,6 @@ export default function App() {
     saveProperty(wizardDraft);
     closeWizard();
   }
-
-  
-    return (
-      <>
-        <div className="hy-topbar">
-          <div>
-            
-          </div>
-          <button
-            className="hy-btn primary"
-            onClick={() => downloadExcelReport("Genel")}
-          >
-            <Download size={16} /> Rapor İndir (CSV)
-          </button>
-        </div>
-
-        <div className="hy-panel" style={{ padding: 24 }}>
-          <h3>Kira Ödemeleri ve Gider Özeti</h3>
-          <p className="muted small" style={{ marginBottom: 16 }}>
-            Geçmiş dönem ve aktif ay ödeme durumları listelenmektedir.
-          </p>
-
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              fontSize: "13.5px"
-            }}
-          >
-            <thead>
-              <tr style={{ background: "#f8f9fa", textAlign: "left" }}>
-                <th style={{ padding: 12 }}>Vade Tarihi</th>
-                <th style={{ padding: 12 }}>Tutar</th>
-                <th style={{ padding: 12 }}>Ödenen</th>
-                <th style={{ padding: 12 }}>Ödeme Tarihi</th>
-                <th style={{ padding: 12 }}>Durum</th>
-              </tr>
-            </thead>
-            <tbody>
-              {payments.length === 0 ? (
-                <tr>
-                  <td colSpan="5" style={{ padding: 20, textAlign: "center" }}>
-                    Ödeme kaydı bulunamadı.
-                  </td>
-                </tr>
-              ) : (
-                payments.map((p) => (
-                  <tr key={p.id} style={{ borderBottom: "1px solid #eee" }}>
-                    <td style={{ padding: 12 }}>{fmtDate(p.dueDate)}</td>
-                    <td style={{ padding: 12, fontWeight: "600" }}>
-                      {fmtMoney(p.amount)}
-                    </td>
-                    <td style={{ padding: 12 }}>
-                      {p.paidAmount ? fmtMoney(p.paidAmount) : "—"}
-                    </td>
-                    <td style={{ padding: 12 }}>
-                      {p.paidDate ? fmtDate(p.paidDate) : "—"}
-                    </td>
-                    <td style={{ padding: 12 }}>
-                      <StatusPill status={paymentStatus(p)} />
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </>
-    );
-
   /* -------------------------------------------------- BANKA EKSTRESİ ----
      Ekstre dosyası okunur (Excel / PDF / taranmış görüntü / CSV / HTML),
      hareketler çıkarılır ve bekleyen taksit-senetlerle eşleştirilir. Kesin
@@ -3555,7 +3485,7 @@ export default function App() {
 
   return (
     <div className="hy-app" style={{ opacity: uiOpacity }}>
-      <aside className="hy-sidebar fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200 transition-all duration-300 ease-in-out md:static md:translate-x-0 ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}" style={{ width: isSidebarCollapsed ? 80 : 260, minWidth: isSidebarCollapsed ? 80 : 260 }} onMouseEnter={!sidebarLocked ? () => setSidebarHovered(true) : null} onMouseLeave={!sidebarLocked ? () => setSidebarHovered(false) : null}>
+      <aside className={`hy-sidebar fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200 transition-all duration-300 ease-in-out md:static md:translate-x-0 ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`} style={{ width: isSidebarCollapsed ? 80 : 260, minWidth: isSidebarCollapsed ? 80 : 260 }} onMouseEnter={!sidebarLocked ? () => setSidebarHovered(true) : null} onMouseLeave={!sidebarLocked ? () => setSidebarHovered(false) : null}>
         <div className="hy-sidebar-brand flex items-center">
           <img
             src="/img_9421.png"
@@ -3582,7 +3512,7 @@ export default function App() {
             const Icon = n.icon;
             const active = tab === n.id;
             const navClass = `hy-nav-item ${active ? " active" : ""}`;
-            const navStyle = active ? { backgroundColor: "#4070f4", color: "white" } : {};
+            const navStyle = active ? { backgroundColor: "#FEE2E2", color: "#E53935", fontWeight: 600 } : {};
             return (
               <button
                 key={n.id}
@@ -3651,13 +3581,13 @@ export default function App() {
           </div>
         )}
 
-        {tab === "ozet" && <OzetTab promissoryNotes={promissoryNotes} payments={payments} paymentStatus={paymentStatus} paymentFilterTab={paymentFilterTab} setPaymentFilterTab={setPaymentFilterTab} setAiModalOpen={setAiModalOpen} notifOpen={notifOpen} setNotifOpen={setNotifOpen} notifications={notifications} initials={initials} profile={profile} CloudBadge={CloudBadge} cloudState={cloudState} cloudDetail={cloudDetail} handleLogout={handleLogout} goTab={goTab} fmtMoney={fmtMoney} thisMonthCollected={thisMonthCollected} thisMonthDue={thisMonthDue} properties={properties} people={people} fmtDate={fmtDate} StatusPill={StatusPill} taksitiOdendiIsaretle={taksitiOdendiIsaretle} aiModalOpen={aiModalOpen} Modal={Modal} aiChatHistory={aiChatHistory} aiQuery={aiQuery} setAiQuery={setAiQuery} handleAiAsk={handleAiAsk} />}
+        {tab === "ozet" && <OzetTab contracts={contracts} promissoryNotes={promissoryNotes} payments={payments} paymentStatus={paymentStatus} paymentFilterTab={paymentFilterTab} setPaymentFilterTab={setPaymentFilterTab} setAiModalOpen={setAiModalOpen} notifOpen={notifOpen} setNotifOpen={setNotifOpen} notifications={notifications} initials={initials} profile={profile} CloudBadge={CloudBadge} cloudState={cloudState} cloudDetail={cloudDetail} handleLogout={handleLogout} goTab={goTab} fmtMoney={fmtMoney} thisMonthCollected={thisMonthCollected} thisMonthDue={thisMonthDue} properties={properties} people={people} fmtDate={fmtDate} StatusPill={StatusPill} taksitiOdendiIsaretle={taksitiOdendiIsaretle} aiModalOpen={aiModalOpen} Modal={Modal} aiChatHistory={aiChatHistory} aiQuery={aiQuery} setAiQuery={setAiQuery} handleAiAsk={handleAiAsk} />}
         {tab === "mulkler" &&
           (selectedPropertyId ? <PropertyDetailTab selectedPropertyId={selectedPropertyId} setSelectedPropertyId={setSelectedPropertyId} properties={properties} people={people} payments={payments} promissoryNotes={promissoryNotes} documents={documents} paymentStatus={paymentStatus} fmtMoney={fmtMoney} fmtDate={fmtDate} todayStr={todayStr} uid={uid} openWizard={openWizard} deletePropertyCompletely={deletePropertyCompletely} initials={initials} propertyDetailTab={propertyDetailTab} setPropertyDetailTab={setPropertyDetailTab} setAddPaymentModalOpen={setAddPaymentModalOpen} StatusPill={StatusPill} taksitiOdendiIsaretle={taksitiOdendiIsaretle} saveNotes={saveNotes} setDocModalOpen={setDocModalOpen} saveDocuments={saveDocuments} Modal={Modal} Field={Field} docModalOpen={docModalOpen} docForm={docForm} setDocForm={setDocForm} addPaymentModalOpen={addPaymentModalOpen} paymentForm={paymentForm} setPaymentForm={setPaymentForm} /> : <PropertiesListTab wizardOpen={wizardOpen} wizardDraft={wizardDraft} setWizardDraft={setWizardDraft} editingProperty={editingProperty} closeWizard={closeWizard} Modal={Modal} Field={Field} finishWizard={finishWizard} properties={properties} propertyStatusFilter={propertyStatusFilter} setPropertyStatusFilter={setPropertyStatusFilter} propertyStatus={propertyStatus} activeContractOf={activeContractOf} setSelectedPropertyId={setSelectedPropertyId} setPropertyDetailTab={setPropertyDetailTab} fmtMoney={fmtMoney} people={people} fmtDate={fmtDate} openWizard={openWizard} />)}
         {tab === "kontrat_kayit" && <KontratKayitTab Field={Field} pdfQueue={pdfQueue} filter={filter} setFilter={setFilter} contractScanForm={contractScanForm} setContractScanForm={setContractScanForm} KIRA_AYI={KIRA_AYI} SENET_SAYISI={SENET_SAYISI} handleActionStartContract={handleActionStartContract} handleActionAutoDebit={handleActionAutoDebit} handleActionCreateNotes={handleActionCreateNotes} handleFileUpload={handleFileUpload} handleClearQueue={handleClearQueue} handleRetry={handleRetry} handleTransferToForm={handleTransferToForm} handleDeleteQueueItem={handleDeleteQueueItem} />}
         {tab === "senetler" && <SenetPage properties={properties} people={people} saveNotes={saveNotes} removeById={removeById} promissoryNotes={promissoryNotes} setPromissoryNotes={setPromissoryNotes} uid={uid} todayStr={todayStr} fmtMoney={fmtMoney} fmtDate={fmtDate} />}
-        {tab === "kiracilar" && <TenantsTab selectedTenantId={selectedTenantId} setSelectedTenantId={setSelectedTenantId} people={people} properties={properties} payments={payments} promissoryNotes={promissoryNotes} paymentStatus={paymentStatus} daysUntil={daysUntil} fmtMoney={fmtMoney} fmtDate={fmtDate} setTenantEditDraft={setTenantEditDraft} setTenantEditModalOpen={setTenantEditModalOpen} deleteTenantCompletely={deleteTenantCompletely} deleteContractCascade={deleteContractCascade} setSelectedPropertyId={setSelectedPropertyId} setTab={setTab} tenantDetailTab={tenantDetailTab} setTenantDetailTab={setTenantDetailTab} StatusPill={StatusPill} saveNotes={saveNotes} Field={Field} tenantEmailDraft={tenantEmailDraft} setTenantEmailDraft={setTenantEmailDraft} publishTenantAccess={publishTenantAccess} unpublishTenantAccess={unpublishTenantAccess} bildirimAyarlari={bildirimAyarlari} tenantBildirimDraft={tenantBildirimDraft} tenantBildirimGuncelle={tenantBildirimGuncelle} UcDurum={UcDurum} bildirimOzeti={bildirimOzeti} savePerson={savePerson} setTenantBildirimDraft={setTenantBildirimDraft} setTopluDraft={setTopluDraft} BOS_TOPLU={BOS_TOPLU} setTopluModal={setTopluModal} tenantSubTab={tenantSubTab} setTenantSubTab={setTenantSubTab} initials={initials} />}
-        {tab === "bildirimler" && <BildirimlerTab people={people} payments={payments} bildirimAyarlari={bildirimAyarlari} bildirimKayitlari={bildirimKayitlari} bildirimCalisiyor={bildirimCalisiyor} bildirimMesaji={bildirimMesaji} bildirimKayitlariniYukle={bildirimKayitlariniYukle} bildirimleriSimdiCalistir={bildirimleriSimdiCalistir} etkinBildirimAyarlari={etkinBildirimAyarlari} kiracininBildirimDurumu={kiracininBildirimDurumu} tenantBildirimAyarlari={tenantBildirimAyarlari} fmtDateTime={fmtDateTime} setTab={setTab} setSettingsSubTab={setSettingsSubTab} setSelectedTenantId={setSelectedTenantId} setTenantDetailTab={setTenantDetailTab} setTopluDraft={setTopluDraft} setTopluModal={setTopluModal} />}
+        {tab === "kiracilar" && <TenantsTab selectedTenantId={selectedTenantId} setSelectedTenantId={setSelectedTenantId} people={people} properties={properties} payments={payments} promissoryNotes={promissoryNotes} paymentStatus={paymentStatus} daysUntil={daysUntil} fmtMoney={fmtMoney} fmtDate={fmtDate} setTenantEditDraft={setTenantEditDraft} setTenantEditModalOpen={setTenantEditModalOpen} deleteTenantCompletely={deleteTenantCompletely} deleteContractCascade={deleteContractCascade} setSelectedPropertyId={setSelectedPropertyId} setTab={setTab} tenantDetailTab={tenantDetailTab} setTenantDetailTab={setTenantDetailTab} StatusPill={StatusPill} saveNotes={saveNotes} Field={Field} tenantEmailDraft={tenantEmailDraft} setTenantEmailDraft={setTenantEmailDraft} publishTenantAccess={publishTenantAccess} unpublishTenantAccess={unpublishTenantAccess} bildirimAyarlari={bildirimAyarlari} tenantBildirimDraft={tenantBildirimDraft} tenantBildirimGuncelle={tenantBildirimGuncelle} UcDurum={UcDurum} bildirimOzeti={bildirimOzeti} savePerson={savePerson} setTenantBildirimDraft={setTenantBildirimDraft} setTopluDraft={setTopluDraft} BOS_TOPLU={BOS_TOPLU} setTopluModal={setTopluModal} tenantSubTab={tenantSubTab} setTenantSubTab={setTenantSubTab} initials={initials} contracts={contracts} />}
+        {tab === "bildirimler" && <BildirimlerTab people={people} payments={payments} bildirimAyarlari={bildirimAyarlari} bildirimKayitlari={bildirimKayitlari} bildirimCalisiyor={bildirimCalisiyor} bildirimMesaji={bildirimMesaji} bildirimKayitlariniYukle={bildirimKayitlariniYukle} bildirimleriSimdiCalistir={bildirimleriSimdiCalistir} etkinBildirimAyarlari={etkinBildirimAyarlari} kiracininBildirimDurumu={kiracininBildirimDurumu} tenantBildirimAyarlari={tenantBildirimAyarlari} fmtDateTime={fmtDateTime} setTab={setTab} setSettingsSubTab={setSettingsSubTab} setSelectedTenantId={setSelectedTenantId} setTenantDetailTab={setTenantDetailTab} setTopluDraft={setTopluDraft} setTopluModal={setTopluModal} todayStr={todayStr} contracts={contracts} />}
         {tab === "muhasebe_entegrasyonu" && <MuhasebeEntegrasyonuTab Field={Field} accountingData={accountingData} setAccountingData={setAccountingData} persist={persist} STORAGE_KEYS={STORAGE_KEYS} downloadExcelReport={downloadExcelReport} />}
         {tab === "bakim" && <BakimTab properties={properties} maintenance={maintenance} setMaintenance={setMaintenance} />}
         {tab === "muhasebe" && <OdemelerMuhasebeTab payments={payments} downloadExcelReport={downloadExcelReport} fmtMoney={fmtMoney} fmtDate={fmtDate} StatusPill={StatusPill} paymentStatus={paymentStatus} />}

@@ -664,12 +664,12 @@ return (
           </thead>
           <tbody>
             {tenants.map((t) => {
-              const tCont = contracts.find((c) => c.tenantId === t.id);
+              const tCont = (Array.isArray(contracts) ? contracts : []).find((c) => c.tenantId === t.id);
               const prop = tCont
-                ? properties.find((pr) => pr.id === tCont.propertyId)
+                  ? (Array.isArray(properties) ? properties : []).find((pr) => pr.id === tCont.propertyId)
                 : null;
               const tPay = tCont
-                ? payments.filter((pt) => pt.contractId === tCont.id)
+                  ? (Array.isArray(payments) ? payments : []).filter((pt) => pt.contractId === tCont.id)
                 : [];
               const debt = tPay
                 .filter((pt) => paymentStatus(pt) === "Gecikti")

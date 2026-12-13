@@ -408,13 +408,13 @@ return (
               </tr>
             ) : (
               filteredPayments.map((p) => {
-                const contract = contracts.find(
+                const contract = (Array.isArray(contracts) ? contracts : []).find(
                   (c) => c.id === p.contractId
                 );
-                const prop = properties.find(
+                const prop = (Array.isArray(properties) ? properties : []).find(
                   (pr) => pr.id === (contract ? contract.propertyId : "")
                 );
-                const tenant = people.find(
+                const tenant = (Array.isArray(people) ? people : []).find(
                   (t) => t.id === (contract ? contract.tenantId : "")
                 );
                 const st = paymentStatus(p);

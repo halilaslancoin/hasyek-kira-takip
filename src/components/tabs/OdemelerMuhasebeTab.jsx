@@ -1,5 +1,5 @@
 import React from "react";
-
+import { Download } from "lucide-react";
 const OdemelerMuhasebeTab = ({ payments, downloadExcelReport, fmtMoney, fmtDate, StatusPill, paymentStatus }) => {
   return (
     <>
